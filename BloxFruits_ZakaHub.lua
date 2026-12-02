@@ -1,3 +1,98 @@
+--[[
+================================================================================
+  ZakaHub  •  Blox Fruits  •  v4.2   (Delta / Arceus / mọi executor Android)
+================================================================================
+  BẢN 4.2 — NGƯỜI BÁN + MỞ SHOP + TRĂNG TRÒN
+   • Tab "Người bán": dò người bán haki (Buso/Ken/Geppo/Soru), dò shop vật phẩm
+     đặc biệt (peddler / trader / shop sự kiện), dò người bán kiếm hiếm (TP tới,
+     mở shop rồi đọc xem đang bán kiếm gì), danh sách kèm số mét.
+   • Mở shop 1 chạm: trái ác quỷ, kiếm, súng, melee/võ, haki, vật liệu + nút đọc
+     xem shop đang bán gì.
+   • Trăng tròn: nhận biết theo 3 dấu hiệu (thuộc tính FullMoon, vật thể Moon trong
+     map, giờ đêm 22h–2h), báo + webhook, tự TP tới Kitsune Island.
+
+  BẢN 4.1 — GIAO DIỆN CO GIÃN + QUEST LOOP + NHIỀU CƠ CHẾ MỚI
+   • Thu phóng cửa sổ 60%–160% ngay trên thanh dưới (− % +), thu gọn thành ô
+     emblem nhỏ (bấm vào mở lại đủ menu), có chấm xanh báo đang chạy module.
+   • Sidebar chia nhóm rõ: Tổng quan / Farm / Chiến đấu / Hiển thị / Di chuyển /
+     Hệ thống; thẻ và công tắc gọn hơn, ít phải cuộn.
+   • Quest loop: xong nhiệm vụ tự trả → nhận nhiệm vụ khác → bay tới chỗ quái →
+     farm tiếp, lặp mãi. Đọc tiến độ quest (x/y) từ bảng nhiệm vụ; không đọc được
+     thì đếm số quái đã giết.
+   • Farm nhanh: FastMode + FastKill (bám sát, M1 + spam skill liên tục), giới hạn
+     thời gian 1 con để không kẹt.
+   • Cơ chế mới: tự hồi máu bằng đồ trong túi, máu thấp tự chạy ra xa, whitelist
+     người chơi (không đánh), tự về chỗ farm sau khi chết, báo boss xuất hiện,
+     lọc trái theo phẩm chất, ưu tiên mục tiêu (gần / máu thấp / máu cao).
+   • Cài đặt mở rộng: tỉ lệ cửa sổ, ẩn ghi chú, tắt thông báo nổi, xác nhận 2 lần
+     khi dừng, chu kỳ tự lưu, xuất/nhập cấu hình JSON, webhook theo từng loại.
+
+  BẢN 4.0 — MENU TÁCH RIÊNG + ESP NÂNG CAO + FARM TRÊN KHÔNG
+   • ESP: đồng hồ đếm thời gian xuất hiện của boss / vật phẩm hiếm / vũ khí hiếm,
+     trái ác quỷ hiện tên theo phẩm chất (thường = trắng, hiếm / legendary trở lên
+     = 7 sắc cầu vồng), kèm số mét tới bản thân.
+   • ESP người chơi: tên • level • bounty • icon melee / kiếm / trái / súng đang cầm.
+   • Menu tách thành nhiều bảng riêng: ESP, Đánh quái, Người chơi, Boss & Biển,
+     Raid, Bản đồ, Tiện ích — không nhồi hết vào một chỗ.
+   • Farm trên không: TP sát từng con đánh 1 cái, bay lên trời rồi đánh từ trên
+     xuống (melee / kiếm / trái), melee đánh thường liên tục không nghỉ.
+   • Farm trái: spam skill 1 → cuối, tự ngắm vào quái, gom quái, hồi chiêu là dùng.
+   • Ghim tâm mục tiêu, TP boss, TP người chơi, săn người chơi, săn bounty,
+     đi theo người chơi, đếm số người trong server.
+   • Raid pro: đánh xong từng đảo tự bay sang đảo kế, cuối raid đổi điểm F nâng trái.
+   • Thêm: farm xương, quest hiếm / quest ẩn, auto code có kiểm tra hạn, nâng cấp
+     vũ khí, chống lag / chống văng game mạnh hơn.
+
+  BẢN 3.1 — SỬA LỖI CRASH GIAO DIỆN + NHIỀU LỖI LOGIC
+   • Crash: Chips gán b.Value lên TextButton → script chết ngay ở tab Farm, chỉ có
+     2/10 tab hiện ra, scheduler/ESP/anti-AFK không chạy. Đã sửa (đủ 10 tab).
+   • Quét thế giới nhẹ (không GetDescendants toàn map) + hết nhận nhầm Door/Light
+     là trái ác quỷ; hết TP tới vũ khí của người chơi khác.
+   • Phím skill: không còn gọi keypress(mã Roblox) (Z=122 là F11); dùng VIM trước.
+   • "Dừng tất cả" không còn tắt UseM1/UseSkills; công tắc cập nhật đúng hình.
+   • Nâng tộc: bước lẻ không kích hoạt cả chuỗi; chuỗi không tự chạy lại vô hạn.
+   • Fly đứng yên thì lơ lửng; lưu trái đúng remote; mua trái qua GetFruits /
+     PurchaseRawFruit, auto mua tự dừng khi đã có; quest đọc từ game.
+   • Cửa sổ tự kéo vào màn hình (nút thu nhỏ không còn bị mất).
+================================================================================
+  BẢN 3.0 — SỬA LỖI "CHỈ DỊCH CHUYỂN, KHÔNG ĐÁNH"
+   • M1 cũ chỉ gọi Button1Down mà không nhả chuột → chuột bị giữ, mọi cú
+     đánh sau bị nuốt, quái không mất máu, script chỉ TP qua lại.
+     → Giờ mỗi cú đánh = Activate + click down/up + fallback VIM.
+   • Farm level trước đây KHÔNG trang bị vũ khí và KHÔNG bấm skill, chỉ gọi
+     Attack() khi tay không → không hạ được con nào, nên chỉ thấy TP.
+     → Giờ tự lấy vũ khí trong túi (trái → kiếm → melee) + spam Z/X/C/V.
+   • "Kéo mob" cũ set CFrame lên HumanoidRootPart của quái — quái thuộc
+     server nên bị reset ngay, không gom được.
+     → Giờ gom thật: TP sát từng con rồi quay về điểm neo để chúng chạy theo.
+   • Farm chỉ tìm đúng tên mob trong quest; không khớp tên là đứng im.
+     → Giờ không khớp thì đánh con gần nhất, không bao giờ đứng không.
+   • Xoay mặt về mục tiêu trước khi đánh (hitbox M1 mới ăn).
+   • Kill aura bắn 6 cú liền không nghỉ → nghẽn; đã giới hạn + thêm skill.
+
+  TÍNH NĂNG CHÍNH
+   • Giao diện mới: sidebar icon, thẻ bo góc, thanh tìm kiếm, toast, dashboard
+   • Di chuyển: chạy nhanh (bypass), nhảy cao, nhảy vô hạn, fly, noclip, TP
+   • Farm: level + quest, farm theo vũ khí (trái/kiếm/súng/melee), mastery,
+     auto chia điểm, kéo mob, chống kẹt
+   • Vật phẩm: auto nhặt đồ rơi, auto nhặt trái, auto lưu trái, auto chest
+   • Trái ác quỷ: ESP trái/chest/boss/người, sniper trái, thông báo webhook,
+     auto mở shop, auto MUA TRÁI THEO TÊN + giới hạn giá, auto random trái
+   • Chiến đấu: kill aura, auto haki, né đòn (Ken), AIMBOT, auto boss,
+     sea beast, raid
+   • Nâng tộc V1→V4: trợ thủ tự động từng bước (TP NPC, bấm prompt, chạy
+     checkpoint, đánh boss trial) + chạy liên hoàn, tự dò đúng cấp tộc
+   • Chống ban: stealth, giãn cách ngẫu nhiên, nghỉ định kỳ, chống AFK,
+     chống crash, tự vào lại, ẩn GUI khi chụp
+   • Đồ họa: 3 preset (Siêu nhẹ / Cân bằng / Đẹp), tắt bóng, tắt hạt,
+     giảm texture, xoá phụ kiện, giới hạn FPS, tự hạ đồ họa khi tụt FPS
+
+  CÁCH DÙNG: mở executor -> dán toàn bộ file -> Execute.
+  Phím tắt: RightShift = ẩn/hiện bảng.
+================================================================================
+]]
+
+---------------------------------------------------------------------------
 -- 0. GUARD + COMPAT
 ---------------------------------------------------------------------------
 if _G.ZakaHub_Loaded and type(_G.ZakaHub) == "table" and _G.ZakaHub.Unload then
@@ -50,7 +145,7 @@ end
 -- 1. CORE
 ---------------------------------------------------------------------------
 local Zaka = {}
-Zaka.Version = "3.1"
+Zaka.Version = "4.2"
 Zaka.Cfg = {}
 Zaka.Logs = {}
 Zaka.Connections = {}
@@ -103,6 +198,10 @@ local DEFAULTS = {
     UseSkills = true,
     UseM1 = true,
     FarmRadius = 1200,
+    QuestLoop = false,
+    QuestAutoMove = true,
+    FastKillTime = 3,
+    FastMode = true,
     KeepRange = 12,
     GatherCount = 4,
     GatherRadius = 180,
@@ -178,8 +277,110 @@ local DEFAULTS = {
     NoAccessories = false,
     FogDistance = 3000,
     FpsCap = 0,
+    -- ESP nâng cao (v4)
+    ESPTimer = true,
+    ESPDist = true,
+    ESPRainbow = true,
+    ESPPlayerInfo = true,
+    ESPNPC = false,
+    ESPDrop = false,
+    ESPBone = false,
+    ESPLimit = 70,
+
+    -- farm trên không / combo (v4)
+    AirFarm = false,
+    AirHeight = 95,
+    AirGatherHit = true,
+    AirKeepHeight = true,
+    FruitFarm = false,
+    FruitSkillCount = 4,
+    FruitAimMode = true,
+    MeleeSpam = false,
+    FarmSpeed = "mid",
+    ComboMode = false,
+    ComboOrder = "Melee,Fruit,Sword",
+    TargetLock = false,
+    LockName = "",
+    LockTP = true,
+    RealDamageCheck = true,
+    BoneFarm = false,
+
+    -- người chơi (v4)
+    HuntPlayers = false,
+    HuntSkipFriends = true,
+    FollowPlayer = false,
+    FollowName = "",
+    FollowGap = 8,
+    BountyHunt = false,
+    BountyMin = 0,
+    PvPRadius = 600,
+    PlayerESPRange = 4000,
+
+    -- boss / raid / biển (v4)
+    BossTP = false,
+    BossTimer = true,
+    BossHopAfter = 0,
+    RaidPro = false,
+    RaidIslandHop = true,
+    RaidFruitBoost = true,
+    SeaHunt = false,
+    SeaRadius = 5000,
+
+    -- tiện ích (v4)
+    AutoRareQuest = false,
+    RareQuestList = "Rare,Hidden,Cursed,Legendary,Mythical,Elite",
+    AutoWeaponUpgrade = false,
+    UpgradeKeywords = "Blacksmith,Upgrade,Nâng cấp",
+    AutoPointSpend = false,
+
+    -- chống lag / văng (v4)
+    CrashGuardPro = false,
+    AutoRejoinOnError = false,
+    ClearMemoryEvery = 0,
+
+    -- giao diện / hành vi (v4.1)
+    GuiScale = 1,
+    ShowHints = true,
+    ToastEnabled = true,
+    ToastTime = 2.5,
+    ConfirmStop = true,
+    AutoSaveEvery = 25,
+    LogLimit = 80,
+
+    -- cơ chế chiến đấu (v4.1)
+    AutoHeal = false,
+    HealAt = 45,
+    HealKeywords = "potion,soup,meat,health,heal,bandage,juice,drink,fish,apple",
+    LowHPEscape = false,
+    EscapeAt = 25,
+    EscapeDist = 250,
+    AutoReturnSpot = true,
+    TargetPriority = "nearest",
+    SniperMinRarity = "any",
+    BossWatch = false,
+    Whitelist = "",
+    SkillOrder = "",
+
+    -- người bán + trăng tròn (v4.2)
+    VendorWatch = false,
+    SwordWatch = false,
+    SwordAutoOpen = true,
+    RareSwordList = "",
+    VendorAutoTP = false,
+    VendorInterval = 8,
+    MoonWatch = false,
+    MoonAutoTP = false,
+    MoonNotifyChat = true,
+
+    -- webhook (v4.1)
+    HookFruit = true,
+    HookBoss = true,
+    HookRaid = true,
+    HookMoon = true,
+
     -- misc
     Codes = "",
+    AutoCode = false,
     AwakenKey = "F",
     Webhook = "",
     Keybind = "RightShift",
@@ -778,7 +979,7 @@ function Zaka:UseSkillLoop()
     self.SkillCd = self.SkillCd or {}
     local now = os.clock()
     local cd = self.Cfg.SkillCooldown or 1.1
-    for _, k in ipairs(self:SkillKeys()) do
+    for _, k in ipairs(self:SkillOrderKeys()) do
         if now - (self.SkillCd[k] or 0) >= cd then
             self.SkillCd[k] = now
             if self:PressKey(k) then
@@ -840,6 +1041,10 @@ end
 
 -- đánh 1 mục tiêu cho tới khi nó chết hoặc hết thời gian
 function Zaka:KillTarget(target, maxTime)
+    -- v4: mặc định đi qua lõi có kiểm tra máu giảm thật (tránh đánh suông)
+    if self.Cfg.RealDamageCheck then
+        return self:KillTargetPro(target, maxTime, false)
+    end
     if not (target and target.model and target.model.Parent) then return "gone", 0 end
     local t0 = os.clock()
     local limit = maxTime or 4
@@ -1075,6 +1280,144 @@ Zaka.Fruits = {
     "Creation", "Portal", "Pain", "Blizzard", "Warp", "Chop", "Eagle",
 }
 
+-- Phẩm chất trái: dùng để tô màu ESP.
+-- common = tên màu thường; rare trở lên = 7 sắc cầu vồng.
+Zaka.FruitRarity = {
+    Rocket = "common", Spin = "common", Blade = "common", Spring = "common",
+    Bomb = "common", Smoke = "common", Spike = "common", Flame = "common",
+    Falcon = "common", Chop = "common", Eagle = "common",
+    Ice = "uncommon", Sand = "uncommon", Dark = "uncommon", Diamond = "uncommon",
+    Light = "uncommon", Rubber = "uncommon", Barrier = "uncommon", Ghost = "uncommon",
+    Magma = "rare", Door = "rare", Love = "rare", String = "rare",
+    Quake = "legendary", Buddha = "legendary", Phoenix = "legendary",
+    Rumble = "legendary", Paw = "legendary", Gravity = "legendary",
+    Yeti = "legendary", Gas = "legendary", Sound = "legendary",
+    Creation = "legendary", Portal = "legendary", Pain = "legendary",
+    Blizzard = "legendary", Warp = "legendary",
+    Dough = "mythical", Shadow = "mythical", Venom = "mythical",
+    Control = "mythical", Spirit = "mythical", Dragon = "mythical",
+    Leopard = "mythical", Kitsune = "mythical", Mammoth = "mythical",
+    ["T-Rex"] = "mythical",
+}
+
+Zaka.RarityRank = { common = 1, uncommon = 2, rare = 3, legendary = 4, mythical = 5 }
+
+Zaka.RarityColor = {
+    common    = Color3.fromRGB(226, 232, 240),
+    uncommon  = Color3.fromRGB(120, 220, 255),
+    rare      = Color3.fromRGB(140, 160, 255),
+    legendary = Color3.fromRGB(255, 196, 92),
+    mythical  = Color3.fromRGB(255, 120, 210),
+}
+
+function Zaka:FruitRarityOf(name)
+    local n = tostring(name or "")
+    local key = nil
+    for _, f in ipairs(self.Fruits) do
+        if string.find(string.lower(n), string.lower(f), 1, true) then
+            if not key or #f > #key then key = f end
+        end
+    end
+    return (key and self.FruitRarity[key]) or "uncommon", key
+end
+
+-- 7 sắc cầu vồng: đổi màu theo thời gian để nhìn là biết hàng hiếm
+function Zaka:RainbowColor(seed)
+    local t = os.clock() * 0.35 + (seed or 0)
+    local h = (t % 1 + 1) % 1
+    return Color3.fromHSV(h, 0.82, 1)
+end
+
+-- Danh sách đảo để TP (tìm theo tên trong workspace, không hard-code toạ độ)
+Zaka.Islands = {
+    { sea = 1, name = "Windmill",     kw = { "Windmill", "Village" } },
+    { sea = 1, name = "Marine Fortress", kw = { "Marine Fortress", "Fortress" } },
+    { sea = 1, name = "Middle Town",  kw = { "Middle Town", "MiddleTown" } },
+    { sea = 1, name = "Jungle",       kw = { "Jungle" } },
+    { sea = 1, name = "Pirate Village", kw = { "Pirate Village", "PirateVillage" } },
+    { sea = 1, name = "Desert",       kw = { "Desert" } },
+    { sea = 1, name = "Frozen Village", kw = { "Frozen Village", "FrozenVillage" } },
+    { sea = 1, name = "Colosseum",    kw = { "Colosseum" } },
+    { sea = 1, name = "Prison",       kw = { "Prison", "Impel" } },
+    { sea = 1, name = "Magma Village", kw = { "Magma Village", "MagmaVillage" } },
+    { sea = 1, name = "Underwater City", kw = { "Underwater City", "UnderwaterCity" } },
+    { sea = 1, name = "Fountain City", kw = { "Fountain City", "FountainCity" } },
+    { sea = 1, name = "Sky Island",   kw = { "Sky Island", "SkyIsland", "Sky" } },
+    { sea = 2, name = "Kingdom of Rose", kw = { "Kingdom of Rose", "Kingdom", "Rose" } },
+    { sea = 2, name = "Green Zone",   kw = { "Green Zone", "GreenZone" } },
+    { sea = 2, name = "Graveyard",    kw = { "Graveyard", "Cursed Ship" } },
+    { sea = 2, name = "Snow Mountain", kw = { "Snow Mountain", "SnowMountain" } },
+    { sea = 2, name = "Hot and Cold", kw = { "Hot and Cold", "HotAndCold" } },
+    { sea = 2, name = "Cursed Ship",  kw = { "Cursed Ship", "CursedShip" } },
+    { sea = 2, name = "Ice Castle",   kw = { "Ice Castle", "IceCastle" } },
+    { sea = 2, name = "Forgotten Island", kw = { "Forgotten Island", "Forgotten" } },
+    { sea = 3, name = "Port Town",    kw = { "Port Town", "PortTown" } },
+    { sea = 3, name = "Hydra Island", kw = { "Hydra Island", "Hydra" } },
+    { sea = 3, name = "Great Tree",   kw = { "Great Tree", "GreatTree" } },
+    { sea = 3, name = "Castle on the Sea", kw = { "Castle on the Sea", "Castle" } },
+    { sea = 3, name = "Floating Turtle", kw = { "Floating Turtle", "FloatingTurtle" } },
+    { sea = 3, name = "Haunted Castle", kw = { "Haunted Castle", "Haunted" } },
+    { sea = 3, name = "Sea of Treats", kw = { "Sea of Treats", "Treats" } },
+    { sea = 3, name = "Tiki Outpost", kw = { "Tiki", "Outpost" } },
+}
+
+-- Code + hạn sử dụng. Script tự bỏ qua code đã hết hạn.
+-- Định dạng: { code = "TEN_CODE", exp = "YYYY-MM-DD" }  (exp = nil → thử luôn)
+Zaka.CodeList = {
+    { code = "SUB2GAMERROBOT_EXP1", exp = "2025-01-31" },
+    { code = "SUB2GAMERROBOT_RESET1", exp = "2025-01-31" },
+    { code = "Sub2Fer999", exp = "2024-12-31" },
+    { code = "Enyu_is_Pro", exp = "2024-12-31" },
+    { code = "Magicbus", exp = "2024-12-31" },
+    { code = "JCWK", exp = "2024-12-31" },
+    { code = "Starcodeheo", exp = "2024-12-31" },
+    { code = "Bluxxy", exp = "2024-12-31" },
+    { code = "Fudd10", exp = nil },
+    { code = "Fudd10_V2", exp = nil },
+    { code = "Bignews", exp = nil },
+    { code = "Axiore", exp = nil },
+    { code = "Sub2Daigrock", exp = nil },
+    { code = "Tantoru", exp = nil },
+    { code = "Seca", exp = nil },
+    { code = "Kittgaming", exp = nil },
+    { code = "Sub2CaptainMaui", exp = nil },
+    { code = "THEGREATACE", exp = nil },
+}
+
+function Zaka:CodeExpired(exp)
+    if not exp or exp == "" then return false end
+    local y, m, d = string.match(exp, "(%d%d%d%d)%-(%d%d)%-(%d%d)")
+    if not y then return false end
+    local now = os.date("*t")
+    local a = tonumber(y) * 372 + tonumber(m) * 31 + tonumber(d)
+    local b = now.year * 372 + now.month * 31 + now.day
+    return b > a
+end
+
+-- Boss → mốc thời gian hồi sinh tham khảo (giây). Chỉ để ước lượng trên ESP.
+Zaka.BossRespawn = {
+    ["Saber Expert"] = 900,
+    ["Gorilla King"] = 900,
+    ["Bobby"] = 900,
+    ["The Saw"] = 900,
+    ["Yeti"] = 900,
+    ["Fajita"] = 1200,
+    ["Cursed Captain"] = 1800,
+    ["Rip Indra"] = 1800,
+    ["Don Swan"] = 1800,
+    ["Order"] = 1800,
+    ["Darkbeard"] = 3600,
+    ["Longma"] = 1800,
+    ["Soul Reaper"] = 3600,
+    ["Ice Admiral"] = 1200,
+    ["Captain Caviar"] = 1800,
+    ["Cake Queen"] = 1800,
+    ["Cake Prince"] = 2400,
+    ["Dough King"] = 3600,
+    ["Katakuri"] = 2400,
+    ["Thunder God"] = 1800,
+}
+
 Zaka.RaceStages = {
     {
         v = 2,
@@ -1177,6 +1520,11 @@ function Zaka:ScanWorld()
                         local _, fname = hasWord(v.Name, Zaka.Fruits)
                         table.insert(w.fruits, { obj = v, pos = pos, name = fname or v.Name })
                     elseif isTool then
+                        table.insert(w.drops, { obj = v, pos = pos, name = v.Name })
+                    elseif v:IsA("BasePart")
+                        and (string.find(ln, "bone", 1, true) or string.find(ln, "drop", 1, true)
+                            or string.find(ln, "item", 1, true)) then
+                        -- xương / đồ rơi dạng part (không phải Tool)
                         table.insert(w.drops, { obj = v, pos = pos, name = v.Name })
                     end
                     if string.find(ln, "chest", 1, true) then
@@ -1415,7 +1763,7 @@ function Zaka:ESPRefresh()
 
     if self.Cfg.ESPFruit then
         for _, f in ipairs(w.fruits) do
-            local part = f.obj:IsA("BasePart") and f.obj or f.obj.PrimaryPart
+            local part = self:PartOf(f.obj)
             local d = math.floor((f.pos - myPos).Magnitude)
             draw("fruit_" .. tostring(f.obj), "[TRÁI] " .. f.name .. " • " .. d .. "m",
                 Color3.fromRGB(255, 214, 64), f.pos, part)
@@ -1423,7 +1771,7 @@ function Zaka:ESPRefresh()
     end
     if self.Cfg.ESPChest then
         for _, c in ipairs(w.chests) do
-            local part = c.obj:IsA("BasePart") and c.obj or c.obj.PrimaryPart
+            local part = self:PartOf(c.obj)
             local d = math.floor((c.pos - myPos).Magnitude)
             draw("chest_" .. tostring(c.obj), "[RƯƠNG] " .. d .. "m",
                 Color3.fromRGB(110, 255, 170), c.pos, part)
@@ -1431,7 +1779,7 @@ function Zaka:ESPRefresh()
     end
     if self.Cfg.ESPBoss then
         for _, b in ipairs(w.bosses) do
-            local part = b.obj:IsA("BasePart") and b.obj or b.obj.PrimaryPart
+            local part = self:PartOf(b.obj)
             local d = math.floor((b.pos - myPos).Magnitude)
             draw("boss_" .. tostring(b.obj), "[BOSS] " .. b.name .. " • " .. d .. "m",
                 Color3.fromRGB(255, 92, 122), b.pos, part)
@@ -1459,12 +1807,300 @@ function Zaka:ESPRefresh()
     end
 end
 
+---------------------------------------------------------------------------
+-- 9.1 ESP v4 — đồng hồ xuất hiện + màu phẩm chất + hồ sơ người chơi
+---------------------------------------------------------------------------
+-- Mốc "lần đầu nhìn thấy" của từng vật thể → hiện được thời gian nó xuất hiện.
+Zaka.SeenAt = {}
+Zaka.PlayerCache = { t = 0, list = {} }
+
+-- Lấy BasePart để gắn nhãn BillboardGui (Tool không có PrimaryPart → dùng Handle)
+function Zaka:PartOf(obj)
+    if not obj then return nil end
+    local ok, part = pcall(function()
+        if obj:IsA("BasePart") then return obj end
+        if obj:IsA("Model") then
+            return obj.PrimaryPart or obj:FindFirstChildWhichIsA("BasePart")
+        end
+        if obj:IsA("Tool") then
+            return obj:FindFirstChild("Handle") or obj:FindFirstChildWhichIsA("BasePart")
+        end
+        return obj:FindFirstChildWhichIsA("BasePart")
+    end)
+    if ok then return part end
+    return nil
+end
+
+function Zaka:FmtClock(sec)
+    sec = math.floor(tonumber(sec) or 0)
+    if sec < 0 then sec = 0 end
+    if sec >= 3600 then
+        return string.format("%dh%02dm", math.floor(sec / 3600), math.floor((sec % 3600) / 60))
+    elseif sec >= 60 then
+        return string.format("%dm%02ds", math.floor(sec / 60), sec % 60)
+    end
+    return tostring(sec) .. "s"
+end
+
+function Zaka:SeenAge(key)
+    local now = os.clock()
+    if not self.SeenAt[key] then self.SeenAt[key] = now end
+    return now - self.SeenAt[key]
+end
+
+-- Hồ sơ người chơi: level, bounty, và vũ khí đang cầm (melee / kiếm / trái / súng)
+function Zaka:PlayerSnapshot(pl)
+    local snap = {
+        name = pl.DisplayName or pl.Name,
+        raw = pl.Name,
+        level = 0,
+        bounty = 0,
+        melee = nil, sword = nil, fruit = nil, gun = nil,
+        pos = nil,
+    }
+    pcall(function()
+        local ls = pl:FindFirstChild("leaderstats")
+        if ls then
+            local lv = ls:FindFirstChild("Level")
+            if lv then snap.level = tonumber(lv.Value) or 0 end
+            local bt = ls:FindFirstChild("Bounty") or ls:FindFirstChild("Beli")
+            if bt then snap.bounty = tonumber(bt.Value) or 0 end
+        end
+        local char = pl.Character
+        if char then
+            local hrp = char:FindFirstChild("HumanoidRootPart")
+            if hrp then
+                snap.pos = hrp.Position
+                snap.part = hrp
+            end
+            for _, t in ipairs(char:GetChildren()) do
+                if t:IsA("Tool") then
+                    local kind = self:ClassifyTool(t)
+                    if kind == "Sword" then snap.sword = t.Name
+                    elseif kind == "Gun" then snap.gun = t.Name
+                    elseif kind == "Fruit" then snap.fruit = t.Name
+                    elseif kind == "Melee" then snap.melee = t.Name end
+                end
+            end
+        end
+    end)
+    return snap
+end
+
+function Zaka:PlayerCacheRefresh()
+    local now = os.clock()
+    if now - (self.PlayerCache.t or 0) < 0.4 then return self.PlayerCache.list end
+    local list = {}
+    for _, pl in ipairs(Players:GetPlayers()) do
+        if pl ~= LP then
+            local snap = self:PlayerSnapshot(pl)
+            if snap.pos then
+                snap.pl = pl
+                snap.bountyText = (snap.bounty >= 1000000)
+                    and string.format("%.1fM", snap.bounty / 1000000)
+                    or tostring(math.floor(snap.bounty))
+                table.insert(list, snap)
+            end
+        end
+    end
+    self.PlayerCache = { t = now, list = list }
+    return list
+end
+
+function Zaka:PlayerLabel(snap, dist, maxRange)
+    if self.Cfg.ESPPlayerInfo == false then
+        local short = tostring(snap.name)
+        if self.Cfg.ESPDist and dist then short = short .. " • " .. math.floor(dist) .. "m" end
+        return short
+    end
+    local bits = {}
+    table.insert(bits, tostring(snap.name))
+    if snap.level and snap.level > 0 then
+        table.insert(bits, "Lv " .. tostring(snap.level))
+    end
+    -- icon vũ khí: chỉ hiện cái nào người đó đang thực sự cầm
+    if snap.melee then table.insert(bits, "✊" .. tostring(snap.melee)) end
+    if snap.sword then table.insert(bits, "⚔" .. tostring(snap.sword)) end
+    if snap.gun then table.insert(bits, "⌖" .. tostring(snap.gun)) end
+    if snap.fruit then table.insert(bits, "✦" .. tostring(snap.fruit)) end
+    if snap.bounty and snap.bounty > 0 then
+        table.insert(bits, "☠" .. tostring(snap.bountyText))
+    end
+    if self.Cfg.ESPDist and dist then
+        table.insert(bits, math.floor(dist) .. "m")
+    end
+    return table.concat(bits, " • ")
+end
+
+-- Vẽ ESP v4: ghi đè bản cũ (bản cũ chỉ có tên + khoảng cách)
+function Zaka:ESPRefresh()
+    local useDrawing = Drawing ~= nil
+    local seen = {}
+    local w = self:WorldData()
+    local hrp = self:HRP()
+    local myPos = hrp and hrp.Position or Vector3.zero
+    local cap = self.Cfg.LowEnd and math.min(30, self.Cfg.ESPLimit or 70) or (self.Cfg.ESPLimit or 70)
+    local count = 0
+    local rainbow = self.Cfg.ESPRainbow ~= false
+
+    local function draw(key, label, color, pos, part)
+        seen[key] = true
+        if count >= cap then return end
+        count = count + 1
+        local slot = self.ESPDraw[key]
+        if not slot then
+            slot = {}
+            if useDrawing then
+                slot.drawing = newDrawingText(13, color)
+            end
+            if not slot.drawing and part then
+                slot.bb = newBillboard(part, label, color)
+            end
+            self.ESPDraw[key] = slot
+        end
+        if slot.drawing then
+            local sp = self:WorldToScreen(pos)
+            if sp then
+                slot.drawing.Position = sp
+                slot.drawing.Text = label
+                slot.drawing.Color = color
+                slot.drawing.Visible = true
+            else
+                slot.drawing.Visible = false
+            end
+        elseif slot.bb then
+            if slot.bb.Adornee ~= part then
+                pcall(function() slot.bb.Adornee = part end)
+            end
+            local lbl = slot.bb:FindFirstChildOfClass("TextLabel")
+            if lbl then
+                lbl.Text = label
+                lbl.TextColor3 = color
+            end
+        end
+    end
+
+    -- TRÁI ÁC QUỶ: tên theo phẩm chất (hiếm trở lên = cầu vồng) + mét + giờ xuất hiện
+    if self.Cfg.ESPFruit then
+        for i, f in ipairs(w.fruits) do
+            local part = f.obj:IsA("BasePart") and f.obj or f.obj.PrimaryPart
+            local d = math.floor((f.pos - myPos).Magnitude)
+            local rarity = self:FruitRarityOf(f.name)
+            local rank = self.RarityRank[rarity] or 1
+            local key = "fruit_" .. tostring(f.obj)
+            local age = self:SeenAge(key)
+            local color = self.RarityColor[rarity] or Color3.fromRGB(226, 232, 240)
+            if rarity ~= "common" and rainbow then
+                color = self:RainbowColor(i * 0.13)
+            end
+            local label = string.format("[%s] %s • %dm", string.upper(rarity), f.name, d)
+            if self.Cfg.ESPTimer then
+                label = label .. " • ⏱" .. self:FmtClock(age)
+            end
+            draw(key, label, color, f.pos, part)
+        end
+    end
+
+    -- RƯƠNG
+    if self.Cfg.ESPChest then
+        for _, c in ipairs(w.chests) do
+            local part = c.obj:IsA("BasePart") and c.obj or c.obj.PrimaryPart
+            local d = math.floor((c.pos - myPos).Magnitude)
+            local key = "chest_" .. tostring(c.obj)
+            local age = self:SeenAge(key)
+            local label = "[RƯƠNG] " .. d .. "m"
+            if self.Cfg.ESPTimer then label = label .. " • ⏱" .. self:FmtClock(age) end
+            draw(key, label, Color3.fromRGB(110, 255, 170), c.pos, part)
+        end
+    end
+
+    -- BOSS: đếm thời gian đã xuất hiện + ước lượng hồi sinh
+    if self.Cfg.ESPBoss then
+        for _, b in ipairs(w.bosses) do
+            local part = b.obj:IsA("BasePart") and b.obj or b.obj.PrimaryPart
+            local d = math.floor((b.pos - myPos).Magnitude)
+            local key = "boss_" .. tostring(b.obj)
+            local age = self:SeenAge(key)
+            local label = "[BOSS] " .. b.name .. " • " .. d .. "m"
+            if self.Cfg.ESPTimer then
+                label = label .. " • ⏱" .. self:FmtClock(age)
+                local respawn = self.BossRespawn[b.name]
+                if respawn and self.Cfg.BossTimer then
+                    local left = respawn - age
+                    if left > 0 then
+                        label = label .. " • hồi ~" .. self:FmtClock(left)
+                    end
+                end
+            end
+            draw(key, label, Color3.fromRGB(255, 92, 122), b.pos, part)
+        end
+    end
+
+    -- VẬT PHẨM RƠI / VŨ KHÍ HIẾM: có đồng hồ thời gian xuất hiện
+    if self.Cfg.ESPDrop or self.Cfg.ESPBone then
+        for _, dr in ipairs(w.drops) do
+            local name = tostring(dr.name or "")
+            local isBone = string.find(string.lower(name), "bone", 1, true) ~= nil
+            local want = (isBone and self.Cfg.ESPBone) or (not isBone and self.Cfg.ESPDrop)
+            if want then
+                local part = self:PartOf(dr.obj)
+                local d = math.floor((dr.pos - myPos).Magnitude)
+                local key = "drop_" .. tostring(dr.obj)
+                local age = self:SeenAge(key)
+                local label = (isBone and "[XƯƠNG] " or "[ĐỒ] ") .. name .. " • " .. d .. "m"
+                if self.Cfg.ESPTimer then label = label .. " • ⏱" .. self:FmtClock(age) end
+                local color = isBone and Color3.fromRGB(235, 235, 210) or Color3.fromRGB(200, 220, 255)
+                draw(key, label, color, dr.pos, part)
+            end
+        end
+    end
+
+    -- NPC (tuỳ chọn)
+    if self.Cfg.ESPNPC then
+        for _, n in ipairs(w.npcs) do
+            local part = self:PartOf(n.obj)
+            local d = math.floor((n.pos - myPos).Magnitude)
+            draw("npc_" .. tostring(n.obj), "[NPC] " .. n.name .. " • " .. d .. "m",
+                Color3.fromRGB(180, 190, 210), n.pos, part)
+        end
+    end
+
+    -- NGƯỜI CHƠI: tên • level • vũ khí đang cầm • bounty • khoảng cách
+    if self.Cfg.ESPPlayer then
+        local maxRange = self.Cfg.PlayerESPRange or 4000
+        for _, snap in ipairs(self:PlayerCacheRefresh()) do
+            local d = (snap.pos - myPos).Magnitude
+            if d <= maxRange then
+                local key = "pl_" .. snap.raw
+                local color = Color3.fromRGB(120, 200, 255)
+                if snap.bounty and snap.bounty >= 1000000 then
+                    color = Color3.fromRGB(255, 170, 90)
+                end
+                draw(key, self:PlayerLabel(snap, d, maxRange), color, snap.pos, snap.part)
+            end
+        end
+    end
+
+    -- dọn slot + mốc thời gian của vật đã biến mất
+    for key, slot in pairs(self.ESPDraw) do
+        if not seen[key] then
+            if slot.drawing then pcall(function() slot.drawing:Remove() end) end
+            if slot.bb then pcall(function() slot.bb:Destroy() end) end
+            self.ESPDraw[key] = nil
+        end
+    end
+    for key in pairs(self.SeenAt) do
+        if not seen[key] then self.SeenAt[key] = nil end
+    end
+end
+
 function Zaka:StartESP()
     if self.ESPThread then return end
     self.ESPThread = true
     task.spawn(function()
         while self.ESPThread do
-            local any = self.Cfg.ESPFruit or self.Cfg.ESPChest or self.Cfg.ESPBoss or self.Cfg.ESPPlayer
+            local any = self.Cfg.ESPFruit or self.Cfg.ESPChest or self.Cfg.ESPBoss
+                or self.Cfg.ESPPlayer or self.Cfg.ESPNPC or self.Cfg.ESPDrop or self.Cfg.ESPBone
             if any then
                 local ok, err = pcall(function() self:ESPRefresh() end)
                 if not ok then self:LogLine("ESP lỗi: " .. tostring(err)) end
@@ -1489,20 +2125,20 @@ end
 -- 10. GIAO DIỆN — THEME + HELPER
 ---------------------------------------------------------------------------
 local Theme = {
-    bg      = Color3.fromRGB(9, 11, 16),
-    bg2     = Color3.fromRGB(13, 16, 24),
-    panel   = Color3.fromRGB(16, 19, 27),
-    card    = Color3.fromRGB(21, 25, 35),
-    card2   = Color3.fromRGB(26, 31, 43),
-    line    = Color3.fromRGB(37, 44, 58),
-    text    = Color3.fromRGB(232, 238, 249),
-    muted   = Color3.fromRGB(138, 150, 172),
-    dim     = Color3.fromRGB(96, 106, 126),
-    accent  = Color3.fromRGB(53, 208, 255),
-    accent2 = Color3.fromRGB(124, 92, 255),
-    ok      = Color3.fromRGB(61, 220, 151),
-    warn    = Color3.fromRGB(255, 179, 71),
-    danger  = Color3.fromRGB(255, 92, 122),
+    bg      = Color3.fromRGB(8, 10, 15),
+    bg2     = Color3.fromRGB(12, 15, 22),
+    panel   = Color3.fromRGB(14, 18, 26),
+    card    = Color3.fromRGB(19, 24, 34),
+    card2   = Color3.fromRGB(24, 30, 42),
+    line    = Color3.fromRGB(34, 41, 55),
+    text    = Color3.fromRGB(233, 239, 250),
+    muted   = Color3.fromRGB(146, 158, 180),
+    dim     = Color3.fromRGB(99, 110, 132),
+    accent  = Color3.fromRGB(64, 214, 255),
+    accent2 = Color3.fromRGB(130, 100, 255),
+    ok      = Color3.fromRGB(62, 222, 153),
+    warn    = Color3.fromRGB(255, 184, 76),
+    danger  = Color3.fromRGB(255, 96, 126),
 }
 
 local FONT = Enum.Font.Gotham
@@ -1555,30 +2191,28 @@ end
 ---------------------------------------------------------------------------
 function Zaka:Group(tab, title, desc)
     local holder = mk("Frame", {
-        Size = UDim2.new(1, 0, 0, desc and 40 or 26),
+        Size = UDim2.new(1, 0, 0, desc and 32 or 20),
         BackgroundTransparency = 1,
         Parent = tab,
     }, tab)
 
-    mk("Frame", {
-        Size = UDim2.fromOffset(3, 12),
-        Position = UDim2.fromOffset(0, desc and 4 or 7),
+    local bar = mk("Frame", {
+        Size = UDim2.fromOffset(2, desc and 26 or 11),
+        Position = UDim2.fromOffset(0, desc and 2 or 4),
         BackgroundColor3 = Theme.accent,
         BorderSizePixel = 0,
         Parent = holder,
     })
-
-    local dot = holder:FindFirstChildWhichIsA("Frame")
-    corner(dot, 2)
-    gradient(dot, Theme.accent, Theme.accent2, 90)
+    corner(bar, 2)
+    gradient(bar, Theme.accent, Theme.accent2, 90)
 
     mk("TextLabel", {
-        Size = UDim2.new(1, -12, 0, 16),
-        Position = UDim2.fromOffset(10, desc and 2 or 5),
+        Size = UDim2.new(1, -12, 0, 14),
+        Position = UDim2.fromOffset(9, desc and 1 or 3),
         BackgroundTransparency = 1,
         Font = FONTB,
-        TextSize = 11,
-        TextColor3 = Theme.text,
+        TextSize = 9.5,
+        TextColor3 = Theme.muted,
         TextXAlignment = Enum.TextXAlignment.Left,
         Text = string.upper(title),
         Parent = holder,
@@ -1586,11 +2220,11 @@ function Zaka:Group(tab, title, desc)
 
     if desc then
         mk("TextLabel", {
-            Size = UDim2.new(1, -12, 0, 16),
-            Position = UDim2.fromOffset(10, 18),
+            Size = UDim2.new(1, -12, 0, 14),
+            Position = UDim2.fromOffset(9, 15),
             BackgroundTransparency = 1,
             Font = FONT,
-            TextSize = 10,
+            TextSize = 9,
             TextColor3 = Theme.dim,
             TextXAlignment = Enum.TextXAlignment.Left,
             Text = desc,
@@ -1638,6 +2272,7 @@ end
 -- 12. COMPONENT
 ---------------------------------------------------------------------------
 function Zaka:Hint(tab, text)
+    if self.Cfg.ShowHints == false then return nil end
     local f = mk("Frame", {
         Size = UDim2.new(1, 0, 0, 0),
         AutomaticSize = Enum.AutomaticSize.Y,
@@ -1646,15 +2281,15 @@ function Zaka:Hint(tab, text)
         Parent = tab,
     })
     corner(f, 8)
-    stroke(f, Color3.fromRGB(32, 40, 54), 1, 0.4)
-    pad(f, 10, 7, 10, 7)
+    stroke(f, Color3.fromRGB(30, 37, 51), 1, 0.4)
+    pad(f, 9, 6, 9, 6)
 
     local l = mk("TextLabel", {
         Size = UDim2.new(1, 0, 0, 0),
         AutomaticSize = Enum.AutomaticSize.Y,
         BackgroundTransparency = 1,
         Font = FONT,
-        TextSize = 10,
+        TextSize = 9.5,
         TextColor3 = Theme.muted,
         TextWrapped = true,
         TextXAlignment = Enum.TextXAlignment.Left,
@@ -1666,7 +2301,7 @@ end
 
 function Zaka:Toggle(tab, key, title, desc, callback)
     local f = mk("Frame", {
-        Size = UDim2.new(1, 0, 0, desc and 46 or 38),
+        Size = UDim2.new(1, 0, 0, desc and 42 or 34),
         BackgroundColor3 = Theme.card,
         BorderSizePixel = 0,
         Parent = tab,
@@ -1675,11 +2310,11 @@ function Zaka:Toggle(tab, key, title, desc, callback)
     stroke(f, Theme.line, 1, 0.45)
 
     mk("TextLabel", {
-        Size = UDim2.new(1, -66, 0, 15),
-        Position = UDim2.fromOffset(11, desc and 7 or 11),
+        Size = UDim2.new(1, -58, 0, 14),
+        Position = UDim2.fromOffset(10, desc and 6 or 9),
         BackgroundTransparency = 1,
         Font = FONTM,
-        TextSize = 11.5,
+        TextSize = 11,
         TextColor3 = Theme.text,
         TextXAlignment = Enum.TextXAlignment.Left,
         TextTruncate = Enum.TextTruncate.AtEnd,
@@ -1689,11 +2324,11 @@ function Zaka:Toggle(tab, key, title, desc, callback)
 
     if desc then
         mk("TextLabel", {
-            Size = UDim2.new(1, -66, 0, 13),
-            Position = UDim2.fromOffset(11, 23),
+            Size = UDim2.new(1, -58, 0, 12),
+            Position = UDim2.fromOffset(10, 21),
             BackgroundTransparency = 1,
             Font = FONT,
-            TextSize = 9.5,
+            TextSize = 9,
             TextColor3 = Theme.dim,
             TextXAlignment = Enum.TextXAlignment.Left,
             TextTruncate = Enum.TextTruncate.AtEnd,
@@ -1703,8 +2338,8 @@ function Zaka:Toggle(tab, key, title, desc, callback)
     end
 
     local track = mk("Frame", {
-        Size = UDim2.fromOffset(34, 18),
-        Position = UDim2.new(1, -45, 0.5, -9),
+        Size = UDim2.fromOffset(30, 16),
+        Position = UDim2.new(1, -39, 0.5, -8),
         BackgroundColor3 = Color3.fromRGB(45, 51, 66),
         BorderSizePixel = 0,
         Parent = f,
@@ -1712,13 +2347,13 @@ function Zaka:Toggle(tab, key, title, desc, callback)
     corner(track, 9)
 
     local knob = mk("Frame", {
-        Size = UDim2.fromOffset(14, 14),
+        Size = UDim2.fromOffset(11, 11),
         Position = UDim2.fromOffset(2, 2),
         BackgroundColor3 = Color3.fromRGB(140, 148, 166),
         BorderSizePixel = 0,
         Parent = track,
     })
-    corner(knob, 7)
+    corner(knob, 6)
 
     local hit = mk("TextButton", {
         Size = UDim2.fromScale(1, 1),
@@ -1731,7 +2366,7 @@ function Zaka:Toggle(tab, key, title, desc, callback)
         if v then
             track.BackgroundColor3 = Theme.accent
             knob.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
-            local goal = UDim2.fromOffset(18, 2)
+            local goal = UDim2.fromOffset(16, 2)
             if instant then knob.Position = goal
             else TS:Create(knob, TweenInfo.new(0.16, Enum.EasingStyle.Quint), { Position = goal }):Play() end
         else
@@ -1767,7 +2402,7 @@ end
 function Zaka:Slider(tab, key, title, desc, min, max, step, suffix, callback)
     step = step or 1
     local f = mk("Frame", {
-        Size = UDim2.new(1, 0, 0, 56),
+        Size = UDim2.new(1, 0, 0, 50),
         BackgroundColor3 = Theme.card,
         BorderSizePixel = 0,
         Parent = tab,
@@ -1776,11 +2411,11 @@ function Zaka:Slider(tab, key, title, desc, min, max, step, suffix, callback)
     stroke(f, Theme.line, 1, 0.45)
 
     mk("TextLabel", {
-        Size = UDim2.new(1, -86, 0, 15),
-        Position = UDim2.fromOffset(11, 8),
+        Size = UDim2.new(1, -80, 0, 14),
+        Position = UDim2.fromOffset(10, 7),
         BackgroundTransparency = 1,
         Font = FONTM,
-        TextSize = 11.5,
+        TextSize = 11,
         TextColor3 = Theme.text,
         TextXAlignment = Enum.TextXAlignment.Left,
         TextTruncate = Enum.TextTruncate.AtEnd,
@@ -1790,8 +2425,8 @@ function Zaka:Slider(tab, key, title, desc, min, max, step, suffix, callback)
 
     if desc then
         mk("TextLabel", {
-            Size = UDim2.new(1, -86, 0, 12),
-            Position = UDim2.fromOffset(11, 22),
+            Size = UDim2.new(1, -80, 0, 12),
+            Position = UDim2.fromOffset(10, 20),
             BackgroundTransparency = 1,
             Font = FONT,
             TextSize = 9,
@@ -1804,8 +2439,8 @@ function Zaka:Slider(tab, key, title, desc, min, max, step, suffix, callback)
     end
 
     local pill = mk("Frame", {
-        Size = UDim2.fromOffset(62, 20),
-        Position = UDim2.new(1, -73, 0, 7),
+        Size = UDim2.fromOffset(58, 18),
+        Position = UDim2.new(1, -68, 0, 6),
         BackgroundColor3 = Color3.fromRGB(30, 37, 51),
         BorderSizePixel = 0,
         Parent = f,
@@ -1816,15 +2451,15 @@ function Zaka:Slider(tab, key, title, desc, min, max, step, suffix, callback)
         Size = UDim2.fromScale(1, 1),
         BackgroundTransparency = 1,
         Font = FONTB,
-        TextSize = 10.5,
+        TextSize = 9.5,
         TextColor3 = Theme.accent,
         Text = tostring(self.Cfg[key]) .. (suffix or ""),
         Parent = pill,
     })
 
     local track = mk("Frame", {
-        Size = UDim2.new(1, -22, 0, 5),
-        Position = UDim2.new(0, 11, 1, -15),
+        Size = UDim2.new(1, -20, 0, 4),
+        Position = UDim2.new(0, 10, 1, -14),
         BackgroundColor3 = Color3.fromRGB(43, 50, 65),
         BorderSizePixel = 0,
         Parent = f,
@@ -1916,7 +2551,7 @@ end
 
 function Zaka:Text(tab, key, title, placeholder, callback)
     local f = mk("Frame", {
-        Size = UDim2.new(1, 0, 0, 58),
+        Size = UDim2.new(1, 0, 0, 52),
         BackgroundColor3 = Theme.card,
         BorderSizePixel = 0,
         Parent = tab,
@@ -1925,11 +2560,11 @@ function Zaka:Text(tab, key, title, placeholder, callback)
     stroke(f, Theme.line, 1, 0.45)
 
     mk("TextLabel", {
-        Size = UDim2.new(1, -22, 0, 14),
-        Position = UDim2.fromOffset(11, 7),
+        Size = UDim2.new(1, -22, 0, 13),
+        Position = UDim2.fromOffset(10, 6),
         BackgroundTransparency = 1,
         Font = FONTM,
-        TextSize = 11,
+        TextSize = 10.5,
         TextColor3 = Theme.text,
         TextXAlignment = Enum.TextXAlignment.Left,
         Text = title,
@@ -1937,8 +2572,8 @@ function Zaka:Text(tab, key, title, placeholder, callback)
     })
 
     local box = mk("TextBox", {
-        Size = UDim2.new(1, -22, 0, 24),
-        Position = UDim2.fromOffset(11, 25),
+        Size = UDim2.new(1, -20, 0, 23),
+        Position = UDim2.fromOffset(10, 23),
         BackgroundColor3 = Color3.fromRGB(15, 19, 27),
         BorderSizePixel = 0,
         Font = FONT,
@@ -1975,7 +2610,7 @@ function Zaka:Button(tab, title, desc, callback, style)
     local pal = colors[style or "ghost"] or colors.ghost
 
     local f = mk("TextButton", {
-        Size = UDim2.new(1, 0, 0, desc and 40 or 32),
+        Size = UDim2.new(1, 0, 0, desc and 36 or 29),
         BackgroundColor3 = Theme.card2,
         BorderSizePixel = 0,
         AutoButtonColor = false,
@@ -1991,7 +2626,7 @@ function Zaka:Button(tab, title, desc, callback, style)
         Position = UDim2.fromOffset(10, 0),
         BackgroundTransparency = 1,
         Font = FONTB,
-        TextSize = 11,
+        TextSize = 10.5,
         TextColor3 = (style == "primary") and Color3.fromRGB(8, 16, 22) or Theme.text,
         TextXAlignment = Enum.TextXAlignment.Left,
         TextTruncate = Enum.TextTruncate.AtEnd,
@@ -2000,11 +2635,11 @@ function Zaka:Button(tab, title, desc, callback, style)
     })
 
     if desc then
-        lbl.Size = UDim2.new(1, -20, 0, 16)
-        lbl.Position = UDim2.fromOffset(10, 5)
+        lbl.Size = UDim2.new(1, -20, 0, 15)
+        lbl.Position = UDim2.fromOffset(10, 4)
         mk("TextLabel", {
             Size = UDim2.new(1, -20, 0, 12),
-            Position = UDim2.fromOffset(10, 21),
+            Position = UDim2.fromOffset(10, 20),
             BackgroundTransparency = 1,
             Font = FONT,
             TextSize = 9,
@@ -2035,7 +2670,7 @@ end
 
 function Zaka:Chips(tab, key, title, options, callback)
     local f = mk("Frame", {
-        Size = UDim2.new(1, 0, 0, 62),
+        Size = UDim2.new(1, 0, 0, 56),
         BackgroundColor3 = Theme.card,
         BorderSizePixel = 0,
         Parent = tab,
@@ -2044,11 +2679,11 @@ function Zaka:Chips(tab, key, title, options, callback)
     stroke(f, Theme.line, 1, 0.45)
 
     mk("TextLabel", {
-        Size = UDim2.new(1, -22, 0, 14),
-        Position = UDim2.fromOffset(11, 7),
+        Size = UDim2.new(1, -22, 0, 13),
+        Position = UDim2.fromOffset(10, 6),
         BackgroundTransparency = 1,
         Font = FONTM,
-        TextSize = 11,
+        TextSize = 10.5,
         TextColor3 = Theme.text,
         TextXAlignment = Enum.TextXAlignment.Left,
         Text = title,
@@ -2056,8 +2691,8 @@ function Zaka:Chips(tab, key, title, options, callback)
     })
 
     local holder = mk("Frame", {
-        Size = UDim2.new(1, -18, 0, 24),
-        Position = UDim2.fromOffset(9, 26),
+        Size = UDim2.new(1, -18, 0, 22),
+        Position = UDim2.fromOffset(9, 24),
         BackgroundTransparency = 1,
         Parent = f,
     })
@@ -2084,7 +2719,7 @@ function Zaka:Chips(tab, key, title, options, callback)
         local label = type(opt) == "table" and opt.label or tostring(opt)
         local value = type(opt) == "table" and opt.value or opt
         local b = mk("TextButton", {
-            Size = UDim2.fromOffset(math.max(50, #label * 6.4 + 18), 22),
+            Size = UDim2.fromOffset(math.max(46, #label * 6.1 + 16), 21),
             BackgroundColor3 = Theme.card2,
             BorderSizePixel = 0,
             Font = FONTM,
@@ -2169,6 +2804,46 @@ end
 ---------------------------------------------------------------------------
 -- 13. WINDOW
 ---------------------------------------------------------------------------
+-- Emblem "mặt nạ sừng" vẽ bằng Frame (không cần upload ảnh, không phụ thuộc asset)
+function Zaka:LogoEmblem(parent, sizePx, tint)
+    local size = sizePx or 34
+    local root = mk("Frame", {
+        Size = UDim2.fromOffset(size, size),
+        BackgroundTransparency = 1,
+        Parent = parent,
+    })
+    local white = tint or Color3.fromRGB(250, 252, 255)
+    local dark = Color3.fromRGB(9, 12, 18)
+
+    local function piece(w, h, cx, cy, rot, color)
+        local f = mk("Frame", {
+            Size = UDim2.fromScale(w, h),
+            Position = UDim2.fromScale(cx, cy),
+            AnchorPoint = Vector2.new(0.5, 0.5),
+            BackgroundColor3 = color or white,
+            BorderSizePixel = 0,
+            Rotation = rot or 0,
+            Parent = root,
+        })
+        corner(f, 2)
+        return f
+    end
+
+    -- hai sừng cong lên
+    piece(0.11, 0.36, 0.28, 0.24, -24)
+    piece(0.11, 0.36, 0.72, 0.24, 24)
+    -- vành mặt nạ (đỉnh phẳng)
+    piece(0.54, 0.20, 0.50, 0.44, 0)
+    -- gò má hai bên
+    piece(0.13, 0.34, 0.27, 0.66, 12)
+    piece(0.13, 0.34, 0.73, 0.66, -12)
+    -- khe dọc giữa mặt nạ
+    piece(0.07, 0.18, 0.50, 0.46, 0, dark)
+    -- cằm
+    piece(0.22, 0.10, 0.50, 0.85, 0)
+    return root
+end
+
 function Zaka:BuildGui()
     self.StatGetters = {}
 
@@ -2217,6 +2892,18 @@ function Zaka:BuildGui()
         scale.Scale = baseScale
     end
     fit()
+
+    local function applyScale(v)
+        v = math.clamp(tonumber(v) or 1, 0.6, 1.6)
+        self.Cfg.GuiScale = math.floor(v * 10 + 0.5) / 10
+        scale.Scale = baseScale * self.Cfg.GuiScale
+        if self.Gui and self.Gui.ZoomLbl then
+            self.Gui.ZoomLbl.Text = tostring(math.floor(self.Cfg.GuiScale * 100 + 0.5)) .. "%"
+        end
+        pcall(function() self:SaveConfig() end)
+    end
+    self._ApplyScale = applyScale
+
     if workspace.CurrentCamera then
         table.insert(self.Connections,
             workspace.CurrentCamera:GetPropertyChangedSignal("ViewportSize"):Connect(fit))
@@ -2262,15 +2949,8 @@ function Zaka:BuildGui()
     })
     corner(logo, 9)
     gradient(logo, Theme.accent, Theme.accent2, 35)
-    mk("TextLabel", {
-        Size = UDim2.fromScale(1, 1),
-        BackgroundTransparency = 1,
-        Font = FONTB,
-        TextSize = 16,
-        TextColor3 = Color3.fromRGB(6, 10, 14),
-        Text = "Z",
-        Parent = logo,
-    })
+    local headEmblem = self:LogoEmblem(logo, 22, Color3.fromRGB(8, 12, 18))
+    headEmblem.Position = UDim2.fromOffset(4, 4)
 
     mk("TextLabel", {
         Size = UDim2.new(0, 190, 0, 16),
@@ -2510,16 +3190,56 @@ function Zaka:BuildGui()
         Text = "Sẵn sàng.",
         Parent = footer,
     })
+    local rightBar = mk("Frame", {
+        Size = UDim2.fromOffset(200, 26),
+        Position = UDim2.new(1, -206, 0, 0),
+        BackgroundTransparency = 1,
+        Parent = footer,
+    })
+
+    local function miniBtn(text, x, w, cb, color)
+        local b = mk("TextButton", {
+            Size = UDim2.fromOffset(w or 20, 18),
+            Position = UDim2.fromOffset(x, 4),
+            BackgroundColor3 = Theme.card2,
+            BorderSizePixel = 0,
+            Font = FONTB,
+            TextSize = 10,
+            TextColor3 = color or Theme.muted,
+            Text = text,
+            AutoButtonColor = false,
+            Parent = rightBar,
+        })
+        corner(b, 5)
+        b.MouseButton1Click:Connect(cb)
+        b.MouseEnter:Connect(function() b.BackgroundTransparency = 0.2 end)
+        b.MouseLeave:Connect(function() b.BackgroundTransparency = 0 end)
+        return b
+    end
+
+    miniBtn("−", 0, 18, function() applyScale((self.Cfg.GuiScale or 1) - 0.1) end)
+    local zoomLbl = mk("TextLabel", {
+        Size = UDim2.fromOffset(34, 18),
+        Position = UDim2.fromOffset(20, 4),
+        BackgroundTransparency = 1,
+        Font = FONTM,
+        TextSize = 9,
+        TextColor3 = Theme.muted,
+        Text = tostring(math.floor((self.Cfg.GuiScale or 1) * 100 + 0.5)) .. "%",
+        Parent = rightBar,
+    })
+    miniBtn("+", 56, 18, function() applyScale((self.Cfg.GuiScale or 1) + 0.1) end)
+    miniBtn("▢", 78, 20, function() setOpen(false) end, Theme.accent)
     mk("TextLabel", {
-        Size = UDim2.fromOffset(180, 26),
-        Position = UDim2.new(1, -188, 0, 0),
+        Size = UDim2.fromOffset(96, 18),
+        Position = UDim2.fromOffset(102, 4),
         BackgroundTransparency = 1,
         Font = FONT,
-        TextSize = 9,
+        TextSize = 8.5,
         TextColor3 = Theme.dim,
         TextXAlignment = Enum.TextXAlignment.Right,
-        Text = "RightShift ẩn/hiện",
-        Parent = footer,
+        Text = "RightShift",
+        Parent = rightBar,
     })
 
     -- TOAST
@@ -2537,21 +3257,34 @@ function Zaka:BuildGui()
 
     -- BUBBLE
     local bubble = mk("TextButton", {
-        Size = UDim2.fromOffset(48, 48),
-        Position = UDim2.new(0, 14, 0.5, -24),
+        Size = UDim2.fromOffset(50, 50),
+        Position = UDim2.new(0, 14, 0.5, -25),
         BackgroundColor3 = Theme.accent,
         BorderSizePixel = 0,
         Font = FONTB,
         TextSize = 18,
         TextColor3 = Color3.fromRGB(7, 11, 16),
-        Text = "Z",
+        Text = "",
         AutoButtonColor = false,
         Visible = false,
         Parent = gui,
     })
-    corner(bubble, 24)
+    corner(bubble, 15)
+    local bubbleEmblem = self:LogoEmblem(bubble, 34, Color3.fromRGB(8, 12, 18))
+    bubbleEmblem.Position = UDim2.fromOffset(8, 8)
     gradient(bubble, Theme.accent, Theme.accent2, 40)
-    local bubbleStroke = stroke(bubble, Theme.accent, 2, 0.5)
+    local bubbleStroke = stroke(bubble, Theme.accent, 2, 0.45)
+
+    -- chấm trạng thái: xanh = đang có module chạy
+    local dot = mk("Frame", {
+        Size = UDim2.fromOffset(9, 9),
+        Position = UDim2.new(1, -12, 0, 4),
+        BackgroundColor3 = Theme.dim,
+        BorderSizePixel = 0,
+        Parent = bubble,
+    })
+    corner(dot, 5)
+    stroke(dot, Color3.fromRGB(10, 14, 20), 1, 0.2)
 
     -- kéo bubble
     local bDrag, bStart
@@ -2659,7 +3392,11 @@ function Zaka:BuildGui()
         ProfileInfo = infoLbl,
         Bubble = bubble,
         Scale = scale,
+        ZoomLbl = zoomLbl,
+        BubbleDot = dot,
+        BaseScale = baseScale,
         SetOpen = setOpen,
+        ApplyScale = applyScale,
     }
     return self.Gui
 end
@@ -2674,7 +3411,7 @@ function Zaka:Tab(name, desc, icon)
         BackgroundTransparency = 1,
         BorderSizePixel = 0,
         ScrollBarThickness = 3,
-        ScrollBarImageColor3 = Color3.fromRGB(58, 68, 90),
+        ScrollBarImageColor3 = Color3.fromRGB(56, 66, 88),
         CanvasSize = UDim2.new(),
         AutomaticCanvasSize = Enum.AutomaticSize.Y,
         ScrollingDirection = Enum.ScrollingDirection.Y,
@@ -2682,55 +3419,56 @@ function Zaka:Tab(name, desc, icon)
         Parent = g.Host,
     })
     mk("UIListLayout", {
-        Padding = UDim.new(0, 7),
+        Padding = UDim.new(0, 6),
         SortOrder = Enum.SortOrder.LayoutOrder,
     }, frame)
-    pad(frame, 2, 2, 6, 14)
+    pad(frame, 2, 2, 6, 12)
 
     local btn = mk("TextButton", {
-        Size = UDim2.new(1, -4, 0, 32),
+        Size = UDim2.new(1, -2, 0, 27),
         BackgroundColor3 = Theme.card,
-        BackgroundTransparency = 0.55,
+        BackgroundTransparency = 0.65,
         BorderSizePixel = 0,
         Text = "",
         AutoButtonColor = false,
         Parent = g.NavScroll,
     })
-    corner(btn, 8)
-
-    local iconLbl = mk("TextLabel", {
-        Size = UDim2.fromOffset(20, 20),
-        Position = UDim2.fromOffset(8, 6),
-        BackgroundTransparency = 1,
-        Font = FONTB,
-        TextSize = 12,
-        TextColor3 = Theme.muted,
-        Text = icon or "•",
-        Parent = btn,
-    })
-
-    local txt = mk("TextLabel", {
-        Size = UDim2.new(1, -36, 1, 0),
-        Position = UDim2.fromOffset(30, 0),
-        BackgroundTransparency = 1,
-        Font = FONTM,
-        TextSize = 10,
-        TextColor3 = Theme.muted,
-        TextXAlignment = Enum.TextXAlignment.Left,
-        TextTruncate = Enum.TextTruncate.AtEnd,
-        Text = name,
-        Parent = btn,
-    })
+    corner(btn, 7)
 
     local bar = mk("Frame", {
-        Size = UDim2.fromOffset(3, 14),
-        Position = UDim2.fromOffset(0, 9),
+        Size = UDim2.fromOffset(2, 13),
+        Position = UDim2.fromOffset(0, 7),
         BackgroundColor3 = Theme.accent,
         BorderSizePixel = 0,
         Visible = false,
         Parent = btn,
     })
     corner(bar, 2)
+    gradient(bar, Theme.accent, Theme.accent2, 90)
+
+    local iconLbl = mk("TextLabel", {
+        Size = UDim2.fromOffset(16, 16),
+        Position = UDim2.fromOffset(9, 5),
+        BackgroundTransparency = 1,
+        Font = FONTB,
+        TextSize = 11,
+        TextColor3 = Theme.dim,
+        Text = icon or "•",
+        Parent = btn,
+    })
+
+    local txt = mk("TextLabel", {
+        Size = UDim2.new(1, -32, 1, 0),
+        Position = UDim2.fromOffset(28, 0),
+        BackgroundTransparency = 1,
+        Font = FONTM,
+        TextSize = 9.5,
+        TextColor3 = Theme.muted,
+        TextXAlignment = Enum.TextXAlignment.Left,
+        TextTruncate = Enum.TextTruncate.AtEnd,
+        Text = name,
+        Parent = btn,
+    })
 
     local tab = {
         frame = frame,
@@ -2748,12 +3486,14 @@ function Zaka:Tab(name, desc, icon)
     end)
     btn.MouseEnter:Connect(function()
         if self.CurrentTab ~= tab then
-            btn.BackgroundTransparency = 0.2
+            btn.BackgroundTransparency = 0.25
+            txt.TextColor3 = Theme.text
         end
     end)
     btn.MouseLeave:Connect(function()
         if self.CurrentTab ~= tab then
-            btn.BackgroundTransparency = 0.55
+            btn.BackgroundTransparency = 0.65
+            txt.TextColor3 = Theme.muted
         end
     end)
 
@@ -2769,10 +3509,10 @@ function Zaka:SelectTab(tab)
         t.frame.Visible = active
         t.bar.Visible = active
         t.label.TextColor3 = active and Theme.text or Theme.muted
-        t.icon.TextColor3 = active and Theme.accent or Theme.muted
+        t.icon.TextColor3 = active and Theme.accent or Theme.dim
         t.label.Font = active and FONTB or FONTM
-        t.button.BackgroundColor3 = active and Color3.fromRGB(27, 33, 46) or Theme.card
-        t.button.BackgroundTransparency = active and 0 or 0.55
+        t.button.BackgroundColor3 = active and Color3.fromRGB(26, 33, 47) or Theme.card
+        t.button.BackgroundTransparency = active and 0.05 or 0.65
     end
     self.CurrentTab = tab
     if self.Gui then
@@ -2780,6 +3520,63 @@ function Zaka:SelectTab(tab)
         self.Gui.TabDesc.Text = tab.desc or ""
         if self.Gui.SearchBox.Text ~= "" then
             self:FilterTab(tab.frame, self.Gui.SearchBox.Text)
+        end
+        -- trượt nhẹ khi đổi tab: mắt không bị giật
+        if tab.frame and tab.frame.Parent then
+            tab.frame.CanvasPosition = Vector2.new(0, 0)
+            pcall(function()
+                tab.frame.Position = UDim2.new(0, 8, 0, 0)
+                TS:Create(tab.frame, TweenInfo.new(0.16, Enum.EasingStyle.Quint), {
+                    Position = UDim2.new(0, 0, 0, 0),
+                }):Play()
+            end)
+        end
+    end
+end
+
+
+-- Bố cục sidebar: chia nhóm để 17 tab không thành một mớ
+Zaka.NavGroups = {
+    { title = "TỔNG QUAN", tabs = { "Trang chủ" } },
+    { title = "FARM",      tabs = { "Farm", "Đánh quái", "Trái ác quỷ", "Vật phẩm" } },
+    { title = "CHIẾN ĐẤU", tabs = { "Chiến đấu", "Người chơi", "Boss & Biển", "Raid" } },
+    { title = "HIỂN THỊ",  tabs = { "ESP" } },
+    { title = "DI CHUYỂN", tabs = { "Di chuyển", "Bản đồ", "Nâng tộc" } },
+    { title = "HỆ THỐNG",  tabs = { "Đồ họa", "Chống ban", "Tiện ích", "Người bán", "Cài đặt" } },
+}
+
+function Zaka:ApplyNavLayout()
+    if not (self.Gui and self.Gui.NavScroll) then return end
+    local byName = {}
+    for _, t in ipairs(self.Tabs) do byName[t.name] = t end
+    local order, placed = 0, {}
+    for _, grp in ipairs(self.NavGroups) do
+        order = order + 1
+        local lbl = mk("TextLabel", {
+            Size = UDim2.new(1, -6, 0, 16),
+            BackgroundTransparency = 1,
+            Font = FONTB,
+            TextSize = 7.5,
+            TextColor3 = Theme.dim,
+            TextXAlignment = Enum.TextXAlignment.Left,
+            Text = grp.title,
+            LayoutOrder = order,
+            Parent = self.Gui.NavScroll,
+        })
+        pad(lbl, 5, 5, 0, 0)
+        for _, tabName in ipairs(grp.tabs) do
+            local t = byName[tabName]
+            if t then
+                order = order + 1
+                t.button.LayoutOrder = order
+                placed[tabName] = true
+            end
+        end
+    end
+    for _, t in ipairs(self.Tabs) do
+        if not placed[t.name] then
+            order = order + 1
+            t.button.LayoutOrder = order
         end
     end
 end
@@ -2819,11 +3616,15 @@ end
 -- chỉ các công tắc "chạy module": KHÔNG đụng UseM1 / UseSkills / DragMob / AntiAFK...
 -- (bản cũ tắt hết mọi boolean → sau khi bấm "Dừng tất cả" thì M1 + skill bị tắt, farm lại không đánh)
 Zaka.ModuleKeys = {
-    "FarmLevel", "WeaponFarm", "AutoMastery", "AutoMasteryType", "AutoStats",
+    "FarmLevel", "QuestLoop", "WeaponFarm", "AutoMastery", "AutoMasteryType", "AutoStats",
     "AutoCollect", "AutoFruit", "AutoChest", "AutoBoss", "KillAura", "KenDodge",
     "AutoHaki", "Aimbot", "RaidLoop", "SeaFarm", "FruitSniper", "AutoShop",
     "AutoBuyFruit", "BuyRandomFruit", "BuyHaki", "AutoRace", "Fly", "SpeedHack",
     "HighJump", "InfJump", "Noclip", "ESPFruit", "ESPChest", "ESPBoss", "ESPPlayer",
+    -- v4
+    "TargetLock", "AirFarm", "FruitFarm", "MeleeSpam", "ComboMode", "HuntPlayers",
+    "FollowPlayer", "BossTP", "SeaHunt", "RaidPro", "AutoRareQuest", "BoneFarm",
+    "AutoWeaponUpgrade", "AutoCode", "ESPNPC", "ESPDrop", "ESPBone", "VendorWatch", "MoonWatch", "SwordWatch",
 }
 
 function Zaka:StopAll()
@@ -2950,7 +3751,12 @@ end
 
 function Zaka:TryTurnIn(q)
     if not q then return end
-    self:Invoke("complete_quest", "CompleteQuest", q[2])
+    local qid = q.id or q[2]
+    local res = self:Invoke("complete_quest", "CompleteQuest", qid)
+    if res == nil then
+        -- một số bản game yêu cầu gọi không tham số
+        self:Invoke("complete_quest_noarg", "CompleteQuest")
+    end
     self:Sleep(0.25, 0.2)
 
     local best, bestD, bestRoot
@@ -2984,6 +3790,8 @@ function Zaka:TryTurnIn(q)
 end
 
 function Zaka:FarmStep()
+    -- quest loop đang chạy thì nó lo quest, farm cũ nghỉ để không tranh nhau
+    if self.Cfg.QuestLoop then task.wait(0.5) return end
     if not self:Alive() then
         task.wait(1.2)
         return
@@ -3082,6 +3890,161 @@ function Zaka:StartFarm()
 end
 
 ---------------------------------------------------------------------------
+-- 16.1 QUEST LOOP v4 — xong nhiệm vụ tự sang nhiệm vụ mới rồi farm tiếp
+---------------------------------------------------------------------------
+
+-- Đọc tiến độ nhiệm vụ từ bảng Quest trên màn hình (dạng "3 / 10")
+function Zaka:QuestUI()
+    local now = os.clock()
+    if self._QuestUI and now - (self._QuestUIAt or 0) < 0.5 then return self._QuestUI end
+    self._QuestUIAt = now
+    local info = { active = false, cur = nil, total = nil, text = "" }
+    pcall(function()
+        local pg = LP:FindFirstChild("PlayerGui")
+        local main = pg and pg:FindFirstChild("Main")
+        local quest = main and main:FindFirstChild("Quest")
+        if not quest then return end
+        info.active = quest.Visible
+        for _, d in ipairs(quest:GetDescendants()) do
+            if d:IsA("TextLabel") and d.Visible and d.Text and d.Text ~= "" then
+                local a, b = string.match(d.Text, "(%d+)%s*/%s*(%d+)")
+                if a and b and tonumber(b) and tonumber(b) > 0 then
+                    info.cur, info.total = tonumber(a), tonumber(b)
+                    info.text = d.Text
+                end
+            end
+        end
+    end)
+    self._QuestUI = info
+    return info
+end
+
+function Zaka:QuestDone()
+    local ui = self:QuestUI()
+    if ui.cur and ui.total then return ui.cur >= ui.total end
+    -- không đọc được UI: dựa vào số quái đã giết trong quest này
+    return (self.KillsThisQuest or 0) >= (self.QuestKillNeed or 12)
+end
+
+-- Bấm toàn bộ skill đang hồi xong (không nghỉ giữa các phím) → dồn dame nhanh
+function Zaka:UseSkillSpam()
+    if not self.Cfg.UseSkills then return end
+    self.SkillCd = self.SkillCd or {}
+    local now = os.clock()
+    local mul = self.Cfg.FastMode and 0.75 or 1
+    local cd = (self.Cfg.SkillCooldown or 1.1) * mul
+    for _, k in ipairs(self:SkillKeys()) do
+        if now - (self.SkillCd[k] or 0) >= cd then
+            self.SkillCd[k] = now
+            self:PressKey(k, 0.02)
+        end
+    end
+end
+
+-- Đánh 1 con thật nhanh: bám sát, xoay mặt, M1 + skill liên tục
+function Zaka:FastKill(target, maxTime)
+    if not (target and target.model and target.model.Parent) then return "gone" end
+    local t0 = os.clock()
+    local limit = maxTime or 3
+    local swing = self.Cfg.FastMode and 0.07 or (self.Cfg.M1Delay or 0.15)
+    while os.clock() - t0 < limit do
+        if not (target.model and target.model.Parent) then return "gone" end
+        local hum = target.model:FindFirstChildOfClass("Humanoid")
+        if not hum or hum.Health <= 0 then return "dead" end
+        local part = target.model:FindFirstChild("HumanoidRootPart")
+        local hrp = self:HRP()
+        if not (part and hrp) then return "gone" end
+        if (part.Position - hrp.Position).Magnitude > 8 then
+            self:TP(part.Position, true)
+        end
+        self:AimAt(part.Position)
+        self:FaceAt(part.Position)
+        if self.Cfg.UseM1 then self:Attack() end
+        self:UseSkillSpam()
+        task.wait(swing)
+    end
+    return "timeout"
+end
+
+function Zaka:QuestLoopStep()
+    if not self:Alive() then task.wait(0.8) return end
+    if self:HPPercent() < (self.Cfg.HPStop or 0) then task.wait(1.5) return end
+
+    -- nhận quest trước (không cần vũ khí), vũ khí chỉ cần lúc đánh
+    local q = self.ActiveQuest
+    if not q then
+        q = self:PickQuest()
+        if not q then task.wait(1.5) return end
+        self.ActiveQuest = q
+        self.QuestKillNeed = 12
+        self.KillsThisQuest = 0
+        self.CurrentQuestKey = nil
+        self:StartQuest(q, true)
+        if self.Cfg.QuestAutoMove then
+            pcall(function() self:GoToMobArea(q[3]) end)
+            task.wait(0.5)
+        end
+        self:Notify("Nhận quest: " .. tostring(q[2]), "info")
+        return
+    end
+
+    -- xong nhiệm vụ → trả quest rồi vòng sau nhận quest khác
+    if self:QuestDone() then
+        self:TryTurnIn(q)
+        self:Notify("Xong quest " .. tostring(q[2]) .. " → sang quest mới", "ok")
+        self.ActiveQuest = nil
+        self.CurrentQuestKey = nil
+        self.KillsThisQuest = 0
+        task.wait(0.35)
+        return
+    end
+
+    if not self:EnsureWeapon() then task.wait(0.6) return end
+
+    local radius = self.Cfg.FarmRadius or 1500
+    local targets = self:TargetsFor(q[3], radius)
+    if #targets == 0 then
+        if os.clock() - (self.LastAreaTP or 0) > 4 then
+            self.LastAreaTP = os.clock()
+            if self:GoToMobArea(q[3]) then
+                task.wait(0.6)
+                return
+            end
+        end
+        task.wait(0.4)
+        return
+    end
+
+    local res = self:FastKill(targets[1], self.Cfg.FastKillTime or 3)
+    if res == "dead" then
+        self.KillsThisQuest = (self.KillsThisQuest or 0) + 1
+        self.Kills = (self.Kills or 0) + 1
+    end
+    task.wait(0.03)
+end
+
+function Zaka:StartQuestLoop()
+    if self.QuestLoopRunning then return end
+    self.QuestLoopRunning = true
+    self:Mark("questloop", "Quest loop", true)
+    task.spawn(function()
+        self:Notify("Bắt đầu quest loop (tự nhận quest mới khi xong)", "ok")
+        while self.Cfg.QuestLoop do
+            local ok, err = pcall(function() self:QuestLoopStep() end)
+            if not ok then
+                self:LogLine("Quest loop lỗi: " .. tostring(err))
+                task.wait(0.6)
+            end
+            task.wait(0.03)
+        end
+        self.QuestLoopRunning = false
+        self.ActiveQuest = nil
+        self:Mark("questloop", nil, false)
+        self:Notify("Đã dừng quest loop", "warn")
+    end)
+end
+
+---------------------------------------------------------------------------
 -- 17. HỆ VŨ KHÍ
 ---------------------------------------------------------------------------
 Zaka.WeaponKeywords = {
@@ -3144,6 +4107,19 @@ function Zaka:EquipWeapon(wt, preferred)
     self:Equip(pick)
     self.CurrentTool = pick
     return pick
+end
+
+-- thứ tự skill: ưu tiên danh sách riêng nếu có, không thì dùng SkillKeys
+function Zaka:SkillOrderKeys()
+    local raw = self.Cfg.SkillOrder or ""
+    if raw == "" then return self:SkillKeys() end
+    local out = {}
+    for w in string.gmatch(raw, "([^,]+)") do
+        local k = string.upper(string.gsub(w, "^%s*(.-)%s*$", "%1"))
+        if k ~= "" then table.insert(out, k) end
+    end
+    if #out == 0 then return self:SkillKeys() end
+    return out
 end
 
 function Zaka:SkillKeys()
@@ -5100,6 +6076,7 @@ end
 
 function Zaka:EnsureModules()
     if self.Cfg.FarmLevel and not self.FarmRunning then self:StartFarm() end
+    if self.Cfg.QuestLoop and not self.QuestLoopRunning then self:StartQuestLoop() end
     if self.Cfg.WeaponFarm and not self.WeaponRunning then self:StartWeaponFarm() end
     if self.Cfg.AutoChest and not self.ChestRunning then self:StartChest() end
     if self.Cfg.AutoBoss and not self.BossRunning then self:StartBoss() end
@@ -5119,6 +6096,24 @@ function Zaka:EnsureModules()
     if self.Cfg.AutoShop and not self.ShopRunning then self:StartShop() end
     if self.Cfg.AutoBuyFruit and not self.BuyFruitRunning then self:StartBuyFruit() end
     if self.Cfg.Aimbot and not self.AimbotRunning then self:StartAimbot() end
+    -- v4
+    if self.Cfg.TargetLock and not self.LockRunning then self:StartTargetLock() end
+    if self.Cfg.AirFarm and not self.AirRunning then self:StartAirFarm() end
+    if self.Cfg.FruitFarm and not self.FruitFarmRunning then self:StartFruitFarm() end
+    if self.Cfg.MeleeSpam and not self.MeleeRunning then self:StartMeleeSpam() end
+    if self.Cfg.ComboMode and not self.ComboRunning then self:StartCombo() end
+    if (self.Cfg.HuntPlayers or self.Cfg.BountyHunt) and not self.HuntRunning then self:StartHunt() end
+    if self.Cfg.FollowPlayer and not self.FollowRunning then self:StartFollow() end
+    if self.Cfg.BossTP and not self.BossTPRunning then self:StartBossTP() end
+    if self.Cfg.VendorWatch and not self.VendorThread then self:StartVendorWatch() end
+    if self.Cfg.MoonWatch and not self.MoonThread then self:StartMoonWatch() end
+    if self.Cfg.SwordWatch and not self.SwordThread then self:StartSwordWatch() end
+    if self.Cfg.SeaHunt and not self.SeaHuntRunning then self:StartSeaHunt() end
+    if self.Cfg.RaidPro and not self.RaidProRunning then self:StartRaidPro() end
+    if self.Cfg.AutoRareQuest and not self.RareQuestRunning then self:StartRareQuest() end
+    if self.Cfg.BoneFarm and not self.BonesRunning then self:StartBones() end
+    if self.Cfg.AutoWeaponUpgrade and not self.UpgradeRunning then self:StartUpgrade() end
+    if self.Cfg.AutoCode and not self.CodeRunning then self:AutoCodeStep() end
 end
 
 ---------------------------------------------------------------------------
@@ -5171,6 +6166,24 @@ function Zaka:StartScheduler()
                     if self.Gui.ModuleLbl then
                         self.Gui.ModuleLbl.Text = txt
                         self.Gui.ModuleLbl.TextColor3 = (#names > 0) and Theme.ok or Theme.dim
+                    end
+                    if self.Gui.BubbleDot then
+                        local running = next(self.Modules) ~= nil
+                        self.Gui.BubbleDot.BackgroundColor3 = running and Theme.ok or Theme.dim
+                    end
+                    if self.Gui.QuestLbl then
+                        local ui = self:QuestUI()
+                        local q = self.ActiveQuest
+                        if q then
+                            local prog = (ui.cur and ui.total) and (tostring(ui.cur) .. "/" .. tostring(ui.total))
+                                or (tostring(self.KillsThisQuest or 0) .. " kill")
+                            self.Gui.QuestLbl.Text = (self.QuestLoopRunning and "▶ " or "⏸ ")
+                                .. tostring(q[2]) .. " • " .. prog
+                            self.Gui.QuestLbl.TextColor3 = Theme.accent
+                        else
+                            self.Gui.QuestLbl.Text = self.QuestLoopRunning and "Đang tìm quest..." or "Chưa chạy quest loop"
+                            self.Gui.QuestLbl.TextColor3 = Theme.dim
+                        end
                     end
                     for _, g in ipairs(self.StatGetters or {}) do
                         pcall(function()
@@ -5227,11 +6240,15 @@ function Zaka:Init()
     self:BuildGui()
     self:BuildPanels()
     self:BuildPanels2()
+    self:BuildPanels3()
+    self:BuildPanels4()
+    pcall(function() self:ApplyNavLayout() end)
     self:StartESP()
     self:StartScheduler()
     self:StartAntiAFK()
     self:StartRespawnWatcher()
     self:StartCrashGuard()
+    self:StartCrashGuardPro()
     self:StartJumpLoop()
     self:NoclipLoop()
 
@@ -5291,6 +6308,1615 @@ function Zaka:Unload()
 end
 
 ---------------------------------------------------------------------------
+-- 33.5 MODULE v4 — farm trên không, farm trái, khóa tâm, săn người, raid pro
+---------------------------------------------------------------------------
+
+-- ===== tiện ích chung =====
+
+function Zaka:AimAt(pos)
+    local cam = workspace.CurrentCamera
+    if not (cam and pos) then return end
+    pcall(function()
+        cam.CFrame = CFrame.lookAt(cam.CFrame.Position, pos)
+    end)
+end
+
+function Zaka:IsFriend(pl)
+    self.FriendCache = self.FriendCache or { t = 0, map = {} }
+    local now = os.clock()
+    -- tải danh sách bạn bè ở luồng riêng: GetFriendsAsync là hàm yield,
+    -- gọi thẳng trong vòng lặp chiến đấu sẽ làm đứng cả module.
+    if now - self.FriendCache.t > 300 and not self.FriendFetching then
+        self.FriendFetching = true
+        task.spawn(function()
+            local map = {}
+            pcall(function()
+                local page = Players:GetFriendsAsync(LP.UserId)
+                for _, item in ipairs(page:GetCurrentPage()) do
+                    map[item.Id] = true
+                end
+            end)
+            self.FriendCache = { t = os.clock(), map = map }
+            self.FriendFetching = false
+        end)
+    end
+    return self.FriendCache.map[pl.UserId] == true
+end
+
+function Zaka:NearestMob(radius)
+    local list = self:TargetsFor(nil, radius or self.Cfg.FarmRadius or 1200)
+    return list[1]
+end
+
+function Zaka:NearestPlayer(maxDist, minBounty)
+    local hrp = self:HRP()
+    if not hrp then return nil end
+    local best, bestD
+    for _, snap in ipairs(self:PlayerCacheRefresh()) do
+        local okFriend, friendly = pcall(function() return self:IsFriend(snap.pl) end)
+        local skip = self.Cfg.HuntSkipFriends and okFriend and friendly
+        if not skip then
+            local d = (snap.pos - hrp.Position).Magnitude
+            local okB = (not minBounty) or ((snap.bounty or 0) >= minBounty)
+            if okB and (not maxDist or d <= maxDist) and (not bestD or d < bestD) then
+                best, bestD = snap, d
+            end
+        end
+    end
+    return best, bestD
+end
+
+-- Ghim tâm: khóa một mục tiêu theo tên (người chơi hoặc quái) và bám nó
+function Zaka:ResolveLock()
+    local name = self.Cfg.LockName
+    if not name or name == "" then return nil end
+    local lower = string.lower(name)
+    for _, snap in ipairs(self:PlayerCacheRefresh()) do
+        if string.find(string.lower(snap.raw), lower, 1, true) then
+            return { kind = "player", name = snap.raw, pos = snap.pos, snap = snap }
+        end
+    end
+    for _, m in ipairs(self:LiveMobs()) do
+        if string.find(string.lower(m.name), lower, 1, true) then
+            return { kind = "mob", name = m.name, pos = m.part.Position, model = m.model, part = m.part, hum = m.hum }
+        end
+    end
+    return nil
+end
+
+function Zaka:TargetLockStep()
+    local t = self:ResolveLock()
+    if not t then
+        if not self.LockWarned or os.clock() - self.LockWarned > 10 then
+            self.LockWarned = os.clock()
+            self:Notify("Không thấy mục tiêu khóa: " .. tostring(self.Cfg.LockName), "warn")
+        end
+        return
+    end
+    local hrp = self:HRP()
+    if not hrp then return end
+    self:AimAt(t.pos)
+    if self.Cfg.LockTP then
+        local d = (t.pos - hrp.Position).Magnitude
+        if d > 9 then
+            self:TP(t.pos, d > 500)
+            task.wait(0.04)
+        end
+    end
+end
+
+function Zaka:StartTargetLock()
+    if self.LockRunning then return end
+    self.LockRunning = true
+    self:Mark("lock", "Ghim tâm " .. tostring(self.Cfg.LockName), true)
+    task.spawn(function()
+        while self.Cfg.TargetLock do
+            local ok, err = pcall(function() self:TargetLockStep() end)
+            if not ok then self:LogLine("Ghim tâm lỗi: " .. tostring(err)) end
+            task.wait(self.Cfg.Stealth and 0.25 or 0.1)
+        end
+        self.LockRunning = false
+        self:Mark("lock", nil, false)
+    end)
+end
+
+-- ===== lõi đánh có kiểm tra dame thật =====
+
+-- Đánh tới chết, có kiểm tra máu có giảm thật không (tránh "dame ảo")
+function Zaka:KillTargetPro(target, maxTime, fromAir)
+    if not (target and target.model and target.model.Parent) then return "gone", 0 end
+    local t0 = os.clock()
+    local limit = maxTime or 5
+    local swings, noDamage = 0, 0
+    local hum = target.model:FindFirstChildOfClass("Humanoid")
+    local lastHP = hum and hum.Health or 0
+    local lastDamageAt = os.clock()
+
+    while os.clock() - t0 < limit do
+        if not (target.model and target.model.Parent) then return "gone", swings end
+        hum = target.model:FindFirstChildOfClass("Humanoid")
+        if not hum or hum.Health <= 0 then return "dead", swings end
+
+        local part = target.model:FindFirstChild("HumanoidRootPart")
+        local hrp = self:HRP()
+        if not (part and hrp) then return "gone", swings end
+
+        if fromAir then
+            local up = part.Position + Vector3.new(0, self.Cfg.AirHeight or 95, 0)
+            if (up - hrp.Position).Magnitude > 12 then
+                self:TP(up, true)
+                task.wait(0.04)
+            end
+        elseif (part.Position - hrp.Position).Magnitude > (self.Cfg.KeepRange or 9) then
+            self:TP(part.Position, true)
+            task.wait(0.05)
+        end
+
+        self:AimAt(part.Position)
+        self:FaceAt(part.Position)
+        if self.Cfg.UseM1 then self:Attack() end
+        self:UseSkillLoop()
+        swings = swings + 1
+
+        if self.Cfg.RealDamageCheck then
+            if hum.Health < lastHP - 0.4 then
+                lastHP = hum.Health
+                lastDamageAt = os.clock()
+                noDamage = 0
+            else
+                noDamage = noDamage + 1
+                -- tính theo THỜI GIAN, không theo số cú: farm chậm (delay lớn,
+                -- skill hồi lâu) cũng không bị báo "dame ảo" oan
+                if noDamage == 6 then
+                    local alt = self:BestTool("Melee", "")
+                    if alt then self:Equip(alt) end
+                    self:UseSkillLoop()
+                elseif os.clock() - lastDamageAt > 3.5 then
+                    return "no-damage", swings
+                end
+            end
+        end
+        task.wait(self.Cfg.Stealth and 0.26 or 0.1)
+    end
+    return "timeout", swings
+end
+
+-- ===== melee đánh thường liên tục =====
+
+function Zaka:MeleeSpamStep()
+    if not self:Alive() then task.wait(0.8) return end
+    local lock = self:ResolveLock()
+    local target = nil
+    if lock and lock.kind == "mob" then
+        target = { model = lock.model, part = lock.part, hum = lock.hum, name = lock.name }
+    else
+        target = self:NearestMob(self.Cfg.FarmRadius or 1200)
+    end
+    if not target then task.wait(0.3) return end
+    local hum = self:Hum()
+    if hum then
+        local cur = self:Char() and self:Char():FindFirstChildOfClass("Tool")
+        if not cur or self:ClassifyTool(cur) ~= "Melee" then
+            local melee = self:BestTool("Melee", "")
+            if melee then self:Equip(melee) end
+        end
+    end
+    local hrp = self:HRP()
+    if not hrp then task.wait(0.3) return end
+    local d = (target.part.Position - hrp.Position).Magnitude
+    if d > (self.Cfg.KeepRange or 9) then self:TP(target.part.Position, true) end
+    self:AimAt(target.part.Position)
+    self:FaceAt(target.part.Position)
+    self:Attack()
+    task.wait(self.Cfg.M1Delay or 0.15)
+end
+
+function Zaka:StartMeleeSpam()
+    if self.MeleeRunning then return end
+    self.MeleeRunning = true
+    self:Mark("melee", "Melee liên tục", true)
+    task.spawn(function()
+        while self.Cfg.MeleeSpam do
+            local ok, err = pcall(function() self:MeleeSpamStep() end)
+            if not ok then self:LogLine("Melee lỗi: " .. tostring(err)) end
+            task.wait(0.05)
+        end
+        self.MeleeRunning = false
+        self:Mark("melee", nil, false)
+    end)
+end
+
+-- ===== farm trên không: gom quái → bay lên → đánh từ trên xuống =====
+
+function Zaka:AirFarmStep()
+    if not self:Alive() then task.wait(1) return end
+    if self:HPPercent() < (self.Cfg.HPStop or 0) then task.wait(2) return end
+
+    local hrp = self:HRP()
+    if not hrp then task.wait(0.5) return end
+
+    local radius = self.Cfg.FarmRadius or 1200
+    local mobs = self:TargetsFor(nil, radius)
+    if #mobs == 0 then
+        task.wait(0.5)
+        return
+    end
+
+    -- điểm neo: chỗ đứng lúc bắt đầu, quái sẽ dồn về đây
+    if not self.AirAnchor or (hrp.Position - self.AirAnchor).Magnitude > 1200 then
+        self.AirAnchor = hrp.Position
+    end
+    local anchor = self.AirAnchor
+    local height = self.Cfg.AirHeight or 95
+
+    -- 1) gom: TP sát từng con, đánh 1 cái cho nó aggro rồi bay đi
+    if self.Cfg.AirGatherHit then
+        local n = math.min(self.Cfg.GatherCount or 4, #mobs)
+        for i = 1, n do
+            local m = mobs[i]
+            if m and m.model and m.model.Parent then
+                self:TP(m.part.Position, true)
+                task.wait(0.03)
+                self:AimAt(m.part.Position)
+                self:FaceAt(m.part.Position)
+                self:EnsureWeapon()
+                self:Attack()
+                task.wait(0.03)
+            end
+        end
+    end
+
+    -- 2) bay lên trời ngay trên điểm neo
+    local up = anchor + Vector3.new(0, height, 0)
+    self:TP(up, true)
+    task.wait(0.05)
+
+    -- 3) đánh từ trên xuống, giữ độ cao bằng cách TP lại khi tụt
+    local t0 = os.clock()
+    local target = nil
+    while os.clock() - t0 < 6 do
+        if not self.Cfg.AirFarm then break end
+        target = self:ResolveLock() or (self:NearestMob(radius * 1.5))
+        local myHrp = self:HRP()
+        if not myHrp then break end
+        if target and not target.pos and target.part then
+            target.pos = target.part.Position
+        end
+
+        if target and target.pos then
+            -- giữ độ cao
+            if self.Cfg.AirKeepHeight and myHrp.Position.Y < up.Y - 12 then
+                self:TP(up, true)
+            end
+            self:AimAt(target.pos)
+            self:FaceAt(target.pos)
+            local tool = self:EnsureWeapon()
+            if tool then
+                if self.Cfg.UseM1 then self:Attack() end
+                self:UseSkillLoop()
+            end
+        else
+            break
+        end
+        task.wait(self.Cfg.M1Delay or 0.12)
+    end
+
+    -- hạ xuống lại điểm neo để quái chạy theo
+    if self.Cfg.AirGatherHit then
+        self:TP(anchor, true)
+        task.wait(0.05)
+    end
+end
+
+function Zaka:StartAirFarm()
+    if self.AirRunning then return end
+    self.AirRunning = true
+    self:Mark("airfarm", "Farm trên không", true)
+    task.spawn(function()
+        while self.Cfg.AirFarm do
+            local ok, err = pcall(function() self:AirFarmStep() end)
+            if not ok then self:LogLine("Farm trên không lỗi: " .. tostring(err)) end
+            task.wait(0.25)
+        end
+        self.AirRunning = false
+        self.AirAnchor = nil
+        self:Mark("airfarm", nil, false)
+    end)
+end
+
+-- ===== farm bằng trái: spam skill 1 → cuối, tự ngắm, hồi chiêu là dùng =====
+
+function Zaka:FruitFarmStep()
+    if not self:Alive() then task.wait(1) return end
+    if self:HPPercent() < (self.Cfg.HPStop or 0) then task.wait(2) return end
+
+    local tool = self:EquipWeapon("Fruit", self.Cfg.EquipName)
+    if not tool then
+        if not self.NoFruitWarned or os.clock() - self.NoFruitWarned > 20 then
+            self.NoFruitWarned = os.clock()
+            self:Notify("Không có trái ác quỷ trong túi để farm", "warn")
+        end
+        task.wait(1.5)
+        return
+    end
+
+    local target = self:ResolveLock()
+    if not (target and target.kind == "mob") then
+        local m = self:NearestMob(self.Cfg.FarmRadius or 1200)
+        if m then
+            target = { kind = "mob", name = m.name, pos = m.part.Position, model = m.model, part = m.part, hum = m.hum }
+        end
+    end
+    if not target then task.wait(0.5) return end
+
+    -- TP vào tầm đánh nếu xa
+    local hrp = self:HRP()
+    if hrp and (target.pos - hrp.Position).Magnitude > (self.Cfg.KeepRange or 9) then
+        self:TP(target.pos, true)
+        task.wait(0.04)
+    end
+
+    -- tự ngắm vào quái
+    if self.Cfg.FruitAimMode then
+        self:AimAt(target.pos)
+        self:FaceAt(target.pos)
+    end
+
+    -- spam từ chiêu 1 đến cuối, mỗi phím có hồi riêng
+    self.SkillCd = self.SkillCd or {}
+    local now = os.clock()
+    local cd = self.Cfg.SkillCooldown or 1.1
+    local keys = self:SkillKeys()
+    local maxIdx = math.min(self.Cfg.FruitSkillCount or 4, #keys)
+    local used = false
+    for i = 1, maxIdx do
+        local k = keys[i]
+        if now - (self.SkillCd[k] or 0) >= cd then
+            self.SkillCd[k] = now
+            self:PressKey(k)
+            task.wait(self.Cfg.SkillDelay or 0.18)
+            used = true
+        end
+    end
+    if self.Cfg.UseM1 then self:Attack() end
+    if not used then task.wait(0.06) end
+end
+
+function Zaka:StartFruitFarm()
+    if self.FruitFarmRunning then return end
+    self.FruitFarmRunning = true
+    self:Mark("fruitfarm", "Farm bằng trái", true)
+    task.spawn(function()
+        while self.Cfg.FruitFarm do
+            local ok, err = pcall(function() self:FruitFarmStep() end)
+            if not ok then self:LogLine("Farm trái lỗi: " .. tostring(err)) end
+            task.wait(0.03)
+        end
+        self.FruitFarmRunning = false
+        self:Mark("fruitfarm", nil, false)
+    end)
+end
+
+-- ===== combo melee + trái + kiếm =====
+
+function Zaka:ComboStep()
+    if not self:Alive() then task.wait(1) return end
+    local target = self:ResolveLock()
+    if not (target and target.kind == "mob") then
+        local m = self:NearestMob(self.Cfg.FarmRadius or 1200)
+        if m then
+            target = { kind = "mob", name = m.name, pos = m.part.Position, model = m.model, part = m.part, hum = m.hum }
+        end
+    end
+    if not target then task.wait(0.4) return end
+
+    local hrp = self:HRP()
+    if hrp and (target.pos - hrp.Position).Magnitude > (self.Cfg.KeepRange or 9) then
+        self:TP(target.pos, true)
+    end
+    self:AimAt(target.pos)
+    self:FaceAt(target.pos)
+
+    local order = {}
+    for w in string.gmatch(self.Cfg.ComboOrder or "Melee,Fruit,Sword", "([^,]+)") do
+        local t = string.lower(string.gsub(w, "^%s*(.-)%s*$", "%1"))
+        if t == "melee" then table.insert(order, "Melee")
+        elseif t == "fruit" or t == "trái" then table.insert(order, "Fruit")
+        elseif t == "sword" or t == "kiếm" then table.insert(order, "Sword")
+        elseif t == "gun" or t == "súng" then table.insert(order, "Gun") end
+    end
+    if #order == 0 then order = { "Melee", "Fruit", "Sword" } end
+
+    for _, wt in ipairs(order) do
+        local tool = self:EquipWeapon(wt, "")
+        if tool then
+            task.wait(0.05)
+            self:Attack()
+            self:UseSkillLoop()
+            task.wait(0.05)
+        end
+    end
+end
+
+function Zaka:StartCombo()
+    if self.ComboRunning then return end
+    self.ComboRunning = true
+    self:Mark("combo", "Combo melee + trái + kiếm", true)
+    task.spawn(function()
+        while self.Cfg.ComboMode do
+            local ok, err = pcall(function() self:ComboStep() end)
+            if not ok then self:LogLine("Combo lỗi: " .. tostring(err)) end
+            task.wait(0.05)
+        end
+        self.ComboRunning = false
+        self:Mark("combo", nil, false)
+    end)
+end
+
+-- ===== săn người chơi / bounty =====
+
+function Zaka:PlayerFightStep(snap)
+    if not (snap and snap.pos) then return end
+    local hrp = self:HRP()
+    if not hrp then return end
+    if (snap.pos - hrp.Position).Magnitude > 9 then
+        self:TP(snap.pos, true)
+        task.wait(0.04)
+    end
+    self:AimAt(snap.pos)
+    self:FaceAt(snap.pos)
+    self:EnsureWeapon()
+    self:Attack()
+    self:UseSkillLoop()
+end
+
+function Zaka:HuntStep()
+    if not self:Alive() then task.wait(1) return end
+    local minBounty = nil
+    if self.Cfg.BountyHunt then minBounty = self.Cfg.BountyMin or 0 end
+    local snap, d = self:NearestPlayer(self.Cfg.PvPRadius or 600, minBounty)
+    if not snap then
+        if not self.HuntWarned or os.clock() - self.HuntWarned > 20 then
+            self.HuntWarned = os.clock()
+            self:Notify("Không tìm thấy người chơi trong " .. tostring(self.Cfg.PvPRadius) .. "m", "warn")
+        end
+        task.wait(0.6)
+        return
+    end
+    self.PlayerFightStep(snap)
+    task.wait(0.08)
+end
+
+function Zaka:StartHunt()
+    if self.HuntRunning then return end
+    self.HuntRunning = true
+    self:Mark("hunt", "Săn người chơi", true)
+    task.spawn(function()
+        while self.Cfg.HuntPlayers or self.Cfg.BountyHunt do
+            local ok, err = pcall(function() self:HuntStep() end)
+            if not ok then self:LogLine("Săn người chơi lỗi: " .. tostring(err)) end
+            task.wait(0.05)
+        end
+        self.HuntRunning = false
+        self:Mark("hunt", nil, false)
+    end)
+end
+
+function Zaka:FollowStep()
+    local want = self.Cfg.FollowName or ""
+    local target = nil
+    for _, snap in ipairs(self:PlayerCacheRefresh()) do
+        if want == "" or string.find(string.lower(snap.raw), string.lower(want), 1, true) then
+            target = snap
+            break
+        end
+    end
+    if not target then
+        if not self.FollowWarned or os.clock() - self.FollowWarned > 20 then
+            self.FollowWarned = os.clock()
+            self:Notify("Không thấy người chơi để đi theo: " .. tostring(want), "warn")
+        end
+        task.wait(0.6)
+        return
+    end
+    local hrp = self:HRP()
+    if not hrp then return end
+    local d = (target.pos - hrp.Position).Magnitude
+    if d > (self.Cfg.FollowGap or 8) then
+        self:TP(target.pos, d > 400)
+    end
+    task.wait(0.15)
+end
+
+function Zaka:StartFollow()
+    if self.FollowRunning then return end
+    self.FollowRunning = true
+    self:Mark("follow", "Đi theo người chơi", true)
+    task.spawn(function()
+        while self.Cfg.FollowPlayer do
+            local ok, err = pcall(function() self:FollowStep() end)
+            if not ok then self:LogLine("Đi theo lỗi: " .. tostring(err)) end
+            task.wait(0.1)
+        end
+        self.FollowRunning = false
+        self:Mark("follow", nil, false)
+    end)
+end
+
+-- ===== TP boss / săn boss =====
+
+function Zaka:BossTPStep()
+    local w = self:WorldData()
+    local hrp = self:HRP()
+    if not (hrp and #w.bosses > 0) then task.wait(1) return end
+    local best, bestD
+    for _, b in ipairs(w.bosses) do
+        local d = (b.pos - hrp.Position).Magnitude
+        if not bestD or d < bestD then best, bestD = b, d end
+    end
+    if best then
+        self:TP(best.pos, bestD > 800)
+        task.wait(0.06)
+        self:AimAt(best.pos)
+        self:FaceAt(best.pos)
+        self:EnsureWeapon()
+        self:Attack()
+        self:UseSkillLoop()
+    end
+    task.wait(0.1)
+end
+
+function Zaka:StartBossTP()
+    if self.BossTPRunning then return end
+    self.BossTPRunning = true
+    self:Mark("bosstp", "TP săn boss", true)
+    task.spawn(function()
+        while self.Cfg.BossTP do
+            local ok, err = pcall(function() self:BossTPStep() end)
+            if not ok then self:LogLine("TP boss lỗi: " .. tostring(err)) end
+            task.wait(0.15)
+        end
+        self.BossTPRunning = false
+        self:Mark("bosstp", nil, false)
+    end)
+end
+
+-- ===== săn sea beast / tàu =====
+
+function Zaka:SeaHuntStep()
+    local names = { "Sea Beast", "Terror Shark", "Island Boy", "Fishman", "Sea King", "Kraken", "Ship" }
+    local found = self:FindMobs(names, self.Cfg.SeaRadius or 5000)
+    if #found == 0 then
+        task.wait(1.2)
+        return
+    end
+    local t = found[1]
+    self:TP(t.part.Position, true)
+    task.wait(0.05)
+    self:AimAt(t.part.Position)
+    self:FaceAt(t.part.Position)
+    self:EnsureWeapon()
+    self:Attack()
+    self:UseSkillLoop()
+    task.wait(0.1)
+end
+
+function Zaka:StartSeaHunt()
+    if self.SeaHuntRunning then return end
+    self.SeaHuntRunning = true
+    self:Mark("seahunt", "Săn sea beast", true)
+    task.spawn(function()
+        while self.Cfg.SeaHunt do
+            local ok, err = pcall(function() self:SeaHuntStep() end)
+            if not ok then self:LogLine("Săn sea lỗi: " .. tostring(err)) end
+            task.wait(0.2)
+        end
+        self.SeaHuntRunning = false
+        self:Mark("seahunt", nil, false)
+    end)
+end
+
+-- ===== raid pro: đảo này xong → bay sang đảo kế → cuối raid nâng trái =====
+
+function Zaka:RaidIslandNext()
+    for _, kw in ipairs({ "Next", "Island", "Continue", "Proceed", "Raid", "Portal" }) do
+        local pr = self:FindPrompt(kw)
+        if pr then
+            local parent = pr.Parent
+            local part = parent
+            if parent and parent.IsA and parent:IsA("Model") then
+                part = parent.PrimaryPart or parent:FindFirstChildWhichIsA("BasePart")
+            end
+            if part and part.Position then self:TP(part.Position, true) end
+            task.wait(0.2)
+            self:FirePrompt(pr)
+            self:Notify("Raid: chuyển sang đảo tiếp theo", "info")
+            return true
+        end
+    end
+    return false
+end
+
+function Zaka:RaidFruitBoost()
+    -- cuối raid: đổi điểm F nâng trái lên cấp 2 rồi dừng
+    self:AutoAwaken()
+    task.wait(0.6)
+    local ok = self:Invoke("awaken_fruit", "AwakenFruit")
+    if ok then
+        self:Notify("Raid xong: đã nâng cấp trái", "ok")
+    else
+        self:Notify("Raid xong: bấm F để nâng trái (script không tự mua được)", "warn")
+    end
+end
+
+function Zaka:RaidProStep()
+    if not self:Alive() then task.wait(1) return end
+
+    -- chưa ở trong raid → bấm máy raid
+    local pr = self:FindRaidPrompt()
+    if pr then
+        local parent = pr.Parent
+        local part = parent
+        if parent and parent.IsA and parent:IsA("Model") then
+            part = parent.PrimaryPart or parent:FindFirstChildWhichIsA("BasePart")
+        end
+        if part and part.Position then self:TP(part.Position, true) end
+        task.wait(0.25)
+        self:FirePrompt(pr)
+        task.wait(3)
+        return
+    end
+
+    local mobs = self:TargetsFor(nil, 900)
+    if #mobs > 0 then
+        local t = mobs[1]
+        self:TP(t.part.Position, true)
+        task.wait(0.04)
+        self:AimAt(t.part.Position)
+        self:FaceAt(t.part.Position)
+        self:EnsureWeapon()
+        self:Attack()
+        self:UseSkillLoop()
+        task.wait(0.08)
+        return
+    end
+
+    -- hết quái trên đảo hiện tại: chỉ quét prompt mỗi 3s (quét cả map rất nặng)
+    if self.Cfg.RaidIslandHop and os.clock() - (self.LastIslandScan or 0) > 3 then
+        self.LastIslandScan = os.clock()
+        if self:RaidIslandNext() then
+            task.wait(1)
+            return
+        end
+    end
+
+    if self.Cfg.RaidFruitBoost and not self.RaidBoosted then
+        self.RaidBoosted = true
+        self:RaidFruitBoost()
+    end
+    task.wait(1.5)
+end
+
+function Zaka:StartRaidPro()
+    if self.RaidProRunning then return end
+    self.RaidProRunning = true
+    self.RaidBoosted = false
+    self:Mark("raidpro", "Raid pro", true)
+    task.spawn(function()
+        while self.Cfg.RaidPro do
+            local ok, err = pcall(function() self:RaidProStep() end)
+            if not ok then self:LogLine("Raid pro lỗi: " .. tostring(err)) end
+            task.wait(0.1)
+        end
+        self.RaidProRunning = false
+        self:Mark("raidpro", nil, false)
+    end)
+end
+
+-- ===== quest hiếm / quest ẩn =====
+
+function Zaka:RareQuestStep()
+    -- quét prompt tốn kém: chỉ quét lại mỗi 5 giây
+    if self.RareQuestFound and self.RareQuestFound.Parent and os.clock() - (self.RareQuestAt or 0) < 5 then
+        return
+    end
+    self.RareQuestAt = os.clock()
+    local list = {}
+    for w in string.gmatch(self.Cfg.RareQuestList or "", "([^,]+)") do
+        table.insert(list, string.lower(string.gsub(w, "^%s*(.-)%s*$", "%1")))
+    end
+    if #list == 0 then list = { "rare", "hidden", "cursed" } end
+
+    for _, kw in ipairs(list) do
+        local pr = self:FindPrompt(kw)
+        if pr then
+            self.RareQuestFound = pr
+            local parent = pr.Parent
+            local part = parent
+            if parent and parent.IsA and parent:IsA("Model") then
+                part = parent.PrimaryPart or parent:FindFirstChildWhichIsA("BasePart")
+            end
+            if part and part.Position then
+                self:TP(part.Position, true)
+                task.wait(0.3)
+            end
+            self:FirePrompt(pr)
+            self:Notify("Đã nhận quest hiếm: " .. kw, "ok")
+            task.wait(2)
+            return
+        end
+    end
+    task.wait(3)
+end
+
+function Zaka:StartRareQuest()
+    if self.RareQuestRunning then return end
+    self.RareQuestRunning = true
+    self:Mark("rarequest", "Quest hiếm", true)
+    task.spawn(function()
+        while self.Cfg.AutoRareQuest do
+            local ok, err = pcall(function() self:RareQuestStep() end)
+            if not ok then self:LogLine("Quest hiếm lỗi: " .. tostring(err)) end
+            task.wait(2)
+        end
+        self.RareQuestRunning = false
+        self:Mark("rarequest", nil, false)
+    end)
+end
+
+-- ===== farm xương =====
+
+Zaka.BoneMobs = {
+    "Reborn Skeleton", "Living Zombie", "Demonic Soul", "Posessed Mummy",
+    "Cursed Skeleton", "Skeleton", "Zombie", "Ghost", "Haunted",
+}
+
+function Zaka:BonesStep()
+    if not self:Alive() then task.wait(1) return end
+    if self:HPPercent() < (self.Cfg.HPStop or 0) then task.wait(2) return end
+
+    -- nhặt xương rơi trước
+    local w = self:WorldData()
+    local hrp = self:HRP()
+    if hrp then
+        for _, d in ipairs(w.drops) do
+            if string.find(string.lower(tostring(d.name)), "bone", 1, true) then
+                if (d.pos - hrp.Position).Magnitude < 400 then
+                    self:TP(d.pos, true)
+                    task.wait(0.05)
+                end
+            end
+        end
+    end
+
+    local found = self:FindMobs(self.BoneMobs, self.Cfg.FarmRadius or 1200)
+    if #found == 0 then
+        task.wait(0.8)
+        return
+    end
+    local t = found[1]
+    self:TP(t.part.Position, true)
+    task.wait(0.04)
+    self:AimAt(t.part.Position)
+    self:FaceAt(t.part.Position)
+    self:EnsureWeapon()
+    self:Attack()
+    self:UseSkillLoop()
+    task.wait(0.1)
+end
+
+function Zaka:StartBones()
+    if self.BonesRunning then return end
+    self.BonesRunning = true
+    self:Mark("bones", "Farm xương", true)
+    task.spawn(function()
+        while self.Cfg.BoneFarm do
+            local ok, err = pcall(function() self:BonesStep() end)
+            if not ok then self:LogLine("Farm xương lỗi: " .. tostring(err)) end
+            task.wait(0.1)
+        end
+        self.BonesRunning = false
+        self:Mark("bones", nil, false)
+    end)
+end
+
+-- ===== nâng cấp vũ khí / sự kiện đặc biệt =====
+
+function Zaka:UpgradeStep()
+    local kws = {}
+    for w in string.gmatch(self.Cfg.UpgradeKeywords or "", "([^,]+)") do
+        table.insert(kws, (string.gsub(w, "^%s*(.-)%s*$", "%1")))
+    end
+    if #kws == 0 then kws = { "Blacksmith", "Upgrade" } end
+    for _, kw in ipairs(kws) do
+        local pr = self:FindPrompt(kw)
+        if pr then
+            local parent = pr.Parent
+            local part = parent
+            if parent and parent.IsA and parent:IsA("Model") then
+                part = parent.PrimaryPart or parent:FindFirstChildWhichIsA("BasePart")
+            end
+            if part and part.Position then
+                self:TP(part.Position, true)
+                task.wait(0.35)
+            end
+            self:FirePrompt(pr)
+            self:Notify("Đã bấm nâng cấp: " .. kw, "info")
+            task.wait(3)
+            return true
+        end
+    end
+    task.wait(4)
+    return false
+end
+
+function Zaka:StartUpgrade()
+    if self.UpgradeRunning then return end
+    self.UpgradeRunning = true
+    self:Mark("upgrade", "Nâng cấp vũ khí", true)
+    task.spawn(function()
+        while self.Cfg.AutoWeaponUpgrade do
+            local ok, err = pcall(function() self:UpgradeStep() end)
+            if not ok then self:LogLine("Nâng cấp lỗi: " .. tostring(err)) end
+            task.wait(2)
+        end
+        self.UpgradeRunning = false
+        self:Mark("upgrade", nil, false)
+    end)
+end
+
+-- ===== auto code có kiểm tra hạn =====
+
+function Zaka:LoadUsedCodes()
+    if self.UsedCodes then return self.UsedCodes end
+    local used = {}
+    if type(readfile) == "function" then
+        local ok, raw = pcall(function() return readfile("ZakaHub_codes.txt") end)
+        if ok and raw then
+            for c in string.gmatch(raw, "[^\r\n]+") do used[c] = true end
+        end
+    end
+    self.UsedCodes = used
+    return used
+end
+
+function Zaka:MarkCodeUsed(code)
+    local used = self:LoadUsedCodes()
+    used[code] = true
+    if type(writefile) == "function" then
+        local list = {}
+        for c in pairs(used) do table.insert(list, c) end
+        pcall(function() writefile("ZakaHub_codes.txt", table.concat(list, "\n")) end)
+    end
+end
+
+function Zaka:RedeemCodeSmart(code)
+    local res = self:Invoke("redeem_" .. code, "Redeem", code)
+    local text = tostring(res)
+    self:LogLine("Code " .. code .. " → " .. text)
+    local lower = string.lower(text)
+    if string.find(lower, "invalid", 1, true) or string.find(lower, "expired", 1, true)
+        or string.find(lower, "already", 1, true) or string.find(lower, "used", 1, true) then
+        self:MarkCodeUsed(code)
+        return false
+    end
+    self:MarkCodeUsed(code)
+    return true
+end
+
+function Zaka:AutoCodeStep()
+    if self.CodeRunning then return end
+    self.CodeRunning = true
+    self:Mark("code", "Nhập code", true)
+    task.spawn(function()
+        local used = self:LoadUsedCodes()
+        local okCount, skipCount = 0, 0
+        for _, item in ipairs(self.CodeList or {}) do
+            if not self.Cfg.AutoCode then break end
+            local code = item.code
+            if not used[code] then
+                if self:CodeExpired(item.exp) then
+                    skipCount = skipCount + 1
+                    self:LogLine("Bỏ code hết hạn: " .. code .. " (" .. tostring(item.exp) .. ")")
+                else
+                    if self:RedeemCodeSmart(code) then okCount = okCount + 1 end
+                    task.wait(1.2)
+                end
+            end
+        end
+        for code in string.gmatch(self.Cfg.Codes or "", "([^,%s]+)") do
+            if not self.Cfg.AutoCode then break end
+            if not used[code] then
+                local name, exp = string.match(code, "(.+)|(%d%d%d%d%-%d%d%-%d%d)")
+                local real = name or code
+                if exp and self:CodeExpired(exp) then
+                    skipCount = skipCount + 1
+                else
+                    if self:RedeemCodeSmart(real) then okCount = okCount + 1 end
+                    task.wait(1.2)
+                end
+            end
+        end
+        self:Notify(string.format("Code: nhận %d • bỏ qua %d (hết hạn/đã dùng)", okCount, skipCount), "info")
+        self.Cfg.AutoCode = false
+        self:RepaintKey("AutoCode")
+        self.CodeRunning = false
+        self:Mark("code", nil, false)
+    end)
+end
+
+-- ===== bản đồ: TP đảo (bay trên trời tới) =====
+
+function Zaka:TPIsland(idx)
+    local isl = self.Islands[idx]
+    if not isl then return end
+    for _, kw in ipairs(isl.kw) do
+        local list = self:FindWorkspace(kw)
+        if #list > 0 then
+            local target = list[1].pos + Vector3.new(0, self.Cfg.AirHeight or 95, 0)
+            self:TP(target, true)
+            self:Notify("TP đảo " .. isl.name .. " (bay trên trời)", "ok")
+            return
+        end
+    end
+    self:Notify("Không thấy đảo " .. isl.name .. " trong map này", "warn")
+end
+
+function Zaka:TPIslandByName(name)
+    name = tostring(name or "")
+    if name == "" then return end
+    local lower = string.lower(name)
+    for i, isl in ipairs(self.Islands) do
+        if string.find(string.lower(isl.name), lower, 1, true) then
+            self:TPIsland(i)
+            return
+        end
+    end
+    local list = self:FindWorkspace(name)
+    if #list > 0 then
+        self:TP(list[1].pos + Vector3.new(0, self.Cfg.AirHeight or 95, 0), true)
+        self:Notify("TP tới " .. list[1].name, "ok")
+    else
+        self:Notify("Không thấy đảo: " .. name, "warn")
+    end
+end
+
+function Zaka:TPSea()
+    local hrp = self:HRP()
+    if not hrp then return end
+    local p = hrp.Position
+    self:TP(Vector3.new(p.X, p.Y + (self.Cfg.AirHeight or 60), p.Z), true)
+    self:Notify("Bay lên mặt biển (bật Fly để lượn)", "info")
+end
+
+-- ===== thông tin server =====
+
+function Zaka:ServerInfo()
+    local list = self:PlayerCacheRefresh()
+    local lines = {}
+    table.insert(lines, "Server: " .. tostring(#Players:GetPlayers()) .. " người chơi")
+    for _, snap in ipairs(list) do
+        table.insert(lines, string.format("%s • Lv %d • ☠%s",
+            tostring(snap.name), snap.level or 0, tostring(snap.bountyText)))
+    end
+    for _, line in ipairs(lines) do self:LogLine(line) end
+    self:Notify("Server có " .. tostring(#Players:GetPlayers()) .. " người chơi (xem Nhật ký)", "ok")
+    return lines
+end
+
+-- ===== chống lag / chống văng nâng cao =====
+
+function Zaka:StartCrashGuardPro()
+    if self.CrashProThread then return end
+    self.CrashProThread = true
+    task.spawn(function()
+        local lowSince, lastClear = nil, os.clock()
+        while self.CrashProThread do
+            task.wait(2)
+            if self.Cfg.CrashGuardPro then
+                local ok = pcall(function()
+                    if (self.FPS or 0) > 0 and self.FPS < 14 then
+                        lowSince = lowSince or os.clock()
+                        if os.clock() - lowSince > 6 then
+                            lowSince = nil
+                            self:SetQuality(1)
+                            self:ApplyShadows(true)
+                            self:CleanEffects()
+                            self:LogLine("FPS thấp — tự hạ đồ họa + dọn hiệu ứng (chống văng)")
+                        end
+                    else
+                        lowSince = nil
+                    end
+                    local every = self.Cfg.ClearMemoryEvery or 0
+                    if every > 0 and os.clock() - lastClear > every * 60 then
+                        lastClear = os.clock()
+                        self:CleanEffects()
+                        collectgarbage("collect")
+                        self:LogLine("Dọn bộ nhớ định kỳ")
+                    end
+                end)
+                if not ok then self:LogLine("CrashGuard lỗi") end
+            end
+        end
+    end)
+end
+
+---------------------------------------------------------------------------
+-- 33.7 CƠ CHẾ v4.1 — hồi máu, thoát hiểm, whitelist, boss watch, về chỗ farm
+---------------------------------------------------------------------------
+
+function Zaka:WhiteList()
+    self._WhiteCache = self._WhiteCache or { raw = nil, map = {} }
+    local raw = self.Cfg.Whitelist or ""
+    if self._WhiteCache.raw ~= raw then
+        local map = {}
+        for w in string.gmatch(raw, "([^,]+)") do
+            local name = string.lower(string.gsub(w, "^%s*(.-)%s*$", "%1"))
+            if name ~= "" then map[name] = true end
+        end
+        self._WhiteCache = { raw = raw, map = map }
+    end
+    return self._WhiteCache.map
+end
+
+function Zaka:IsWhitelisted(name)
+    local map = self:WhiteList()
+    if next(map) == nil then return false end
+    local n = string.lower(tostring(name or ""))
+    for w in pairs(map) do
+        if string.find(n, w, 1, true) then return true end
+    end
+    return false
+end
+
+function Zaka:HealKeywordsList()
+    local out = {}
+    for w in string.gmatch(self.Cfg.HealKeywords or "", "([^,]+)") do
+        local k = string.lower(string.gsub(w, "^%s*(.-)%s*$", "%1"))
+        if k ~= "" then table.insert(out, k) end
+    end
+    if #out == 0 then out = { "potion", "meat", "soup" } end
+    return out
+end
+
+function Zaka:HealStep()
+    if self:HPPercent() > (self.Cfg.HealAt or 45) then return false end
+    if os.clock() - (self.LastHealAt or 0) < 2.5 then return false end
+    local kws = self:HealKeywordsList()
+    for _, t in ipairs(self:AllTools()) do
+        local n = string.lower(t.Name)
+        for _, kw in ipairs(kws) do
+            if string.find(n, kw, 1, true) then
+                self.LastHealAt = os.clock()
+                self:Equip(t)
+                task.wait(0.12)
+                pcall(function() t:Activate() end)
+                self:Notify("Hồi máu bằng " .. t.Name, "info")
+                task.wait(0.3)
+                return true
+            end
+        end
+    end
+    return false
+end
+
+function Zaka:StartAutoHeal()
+    if self.HealRunning then return end
+    self.HealRunning = true
+    self:Mark("heal", "Tự hồi máu", true)
+    task.spawn(function()
+        while self.Cfg.AutoHeal do
+            local ok, err = pcall(function() self:HealStep() end)
+            if not ok then self:LogLine("Hồi máu lỗi: " .. tostring(err)) end
+            task.wait(0.5)
+        end
+        self.HealRunning = false
+        self:Mark("heal", nil, false)
+    end)
+end
+
+function Zaka:EscapeStep()
+    if self:HPPercent() > (self.Cfg.EscapeAt or 25) then return false end
+    if os.clock() - (self.LastEscape or 0) < 3 then return false end
+    local hrp = self:HRP()
+    if not hrp then return false end
+    self.LastEscape = os.clock()
+    local threat = self:NearestPlayer(500)
+    local dir = Vector3.new(0, 0, 1)
+    if threat and threat.pos then
+        local d = hrp.Position - threat.pos
+        if d.Magnitude > 0.1 then dir = d.Unit end
+    end
+    local target = hrp.Position + dir * (self.Cfg.EscapeDist or 250) + Vector3.new(0, 120, 0)
+    self:TP(target, true)
+    self:Notify("Máu " .. math.floor(self:HPPercent()) .. "% — chạy ra chỗ an toàn", "warn")
+    return true
+end
+
+function Zaka:StartEscape()
+    if self.EscapeRunning then return end
+    self.EscapeRunning = true
+    self:Mark("escape", "Thoát hiểm", true)
+    task.spawn(function()
+        while self.Cfg.LowHPEscape do
+            local ok = pcall(function() self:EscapeStep() end)
+            if not ok then self:LogLine("Thoát hiểm lỗi") end
+            task.wait(0.6)
+        end
+        self.EscapeRunning = false
+        self:Mark("escape", nil, false)
+    end)
+end
+
+function Zaka:SaveSpot()
+    local hrp = self:HRP()
+    if not hrp then return end
+    self.FarmSpot = hrp.CFrame.Position
+    self:Notify("Đã lưu chỗ farm hiện tại", "ok")
+end
+
+function Zaka:StartSpotKeeper()
+    if self.SpotThread then return end
+    self.SpotThread = true
+    task.spawn(function()
+        local wasAlive = true
+        while self.SpotThread do
+            task.wait(1)
+            local alive = self:Alive()
+            if wasAlive and not alive then
+                self.DiedAt = os.clock()
+            elseif not wasAlive and alive then
+                if self.Cfg.AutoReturnSpot and self.FarmSpot and self.DiedAt
+                    and os.clock() - self.DiedAt < 25 then
+                    task.wait(1.5)
+                    self:TP(self.FarmSpot, true)
+                    self:Notify("Đã hồi sinh — quay lại chỗ farm", "info")
+                end
+                self.DiedAt = nil
+            end
+            wasAlive = alive
+        end
+    end)
+end
+
+function Zaka:StartBossWatch()
+    if self.BossWatchThread then return end
+    self.BossWatchThread = true
+    self.BossSeen = {}
+    task.spawn(function()
+        while self.BossWatchThread do
+            task.wait(2)
+            if self.Cfg.BossWatch then
+                local ok = pcall(function()
+                    local w = self:WorldData()
+                    local live = {}
+                    for _, b in ipairs(w.bosses) do
+                        local key = tostring(b.name)
+                        live[key] = true
+                        if not self.BossSeen[key] then
+                            self.BossSeen[key] = os.clock()
+                            self:Notify("BOSS xuất hiện: " .. key, "warn")
+                            if self.Cfg.HookBoss then
+                                self:SendWebhook("Boss **" .. key .. "** đã xuất hiện • server " .. tostring(game.JobId))
+                            end
+                        end
+                    end
+                    for name in pairs(self.BossSeen) do
+                        if not live[name] then self.BossSeen[name] = nil end
+                    end
+                end)
+                if not ok then self:LogLine("Boss watch lỗi") end
+            end
+        end
+    end)
+end
+
+function Zaka:RarityAtLeast(name, minRarity)
+    if not minRarity or minRarity == "any" then return true end
+    local rarity = self:FruitRarityOf(name)
+    local rank = self.RarityRank[rarity] or 1
+    local want = self.RarityRank[minRarity] or 1
+    return rank >= want
+end
+
+function Zaka:BestMobBy(mode, names, radius)
+    local list = self:TargetsFor(names, radius)
+    if #list == 0 then return nil end
+    mode = mode or self.Cfg.TargetPriority or "nearest"
+    if mode == "weak" then
+        table.sort(list, function(a, b)
+            return (a.hum and a.hum.Health or 1e9) < (b.hum and b.hum.Health or 1e9)
+        end)
+    elseif mode == "strong" then
+        table.sort(list, function(a, b)
+            return (a.hum and a.hum.Health or 0) > (b.hum and b.hum.Health or 0)
+        end)
+    end
+    return list[1]
+end
+
+function Zaka:ApplyGuiScale(scale)
+    self.Cfg.GuiScale = tonumber(scale) or 1
+    if self.Gui and self.Gui.Scale then
+        local base = self.Gui.BaseScale or 1
+        self.Gui.Scale.Scale = base * self.Cfg.GuiScale
+    end
+end
+
+function Zaka:ExportConfig()
+    local ok, json = pcall(function() return HttpService:JSONEncode(self.Cfg) end)
+    if not ok then return "" end
+    if setclipboard then pcall(function() setclipboard(json) end) end
+    return json
+end
+
+function Zaka:ImportConfig(text)
+    local ok, data = pcall(function() return HttpService:JSONDecode(tostring(text or "")) end)
+    if not ok or type(data) ~= "table" then return false, 0 end
+    local n = 0
+    for k, v in pairs(data) do
+        if DEFAULTS[k] ~= nil and type(v) == type(DEFAULTS[k]) then
+            self.Cfg[k] = v
+            n = n + 1
+        end
+    end
+    pcall(function() self:RepaintAll() end)
+    pcall(function() self:SaveConfig() end)
+    return n > 0, n
+end
+
+---------------------------------------------------------------------------
+-- 33.8 NGƯỜI BÁN + TRĂNG TRÒN (v4.2)
+---------------------------------------------------------------------------
+
+Zaka.VendorKeywords = {
+    haki = { "haki", "buso", "ken", "observation", "geppo", "soru", "ability dealer", "haki dealer" },
+    special = {
+        "peddler", "mysterious", "secret", "special", "trader", "merchant", "seller",
+        "vendor", "shop", "dealer", "potion", "event", "rare", "traveling",
+    },
+    sword = {
+        "sword dealer", "sword dealer", "weapon dealer", "blade dealer", "swordsmith",
+        "blacksmith", "sword merchant", "weapon merchant", "sword seller", "blade seller",
+        "sword shop", "weapon shop", "katana dealer",
+    },
+    all = {},
+}
+Zaka.VendorKeywords.all = (function()
+    local t = {}
+    for _, list in pairs({ Zaka.VendorKeywords.haki, Zaka.VendorKeywords.special, Zaka.VendorKeywords.sword }) do
+        for _, kw in ipairs(list) do t[#t + 1] = kw end
+    end
+    return t
+end)()
+
+-- Quét NPC người bán trong map (nặng: chỉ chạy khi bấm nút hoặc mỗi vài giây)
+function Zaka:ScanVendors(kind)
+    local kws
+    if type(kind) == "table" then
+        kws = kind
+    else
+        kws = self.VendorKeywords[kind or "all"] or self.VendorKeywords.all
+    end
+    local out, seen = {}, {}
+    local hrp = self:HRP()
+    local myPos = hrp and hrp.Position or Vector3.zero
+    pcall(function()
+        for _, v in ipairs(workspace:GetDescendants()) do
+            if (v:IsA("Model") or v:IsA("BasePart") or v:IsA("Folder")) then
+                local ln = string.lower(tostring(v.Name))
+                local matched = false
+                for _, kw in ipairs(kws) do
+                    if string.find(ln, kw, 1, true) then matched = true break end
+                end
+                if matched and not seen[tostring(v)] then
+                    local pos = self:ObjPos(v)
+                    if pos then
+                        seen[tostring(v)] = true
+                        table.insert(out, {
+                            obj = v, name = tostring(v.Name), pos = pos,
+                            dist = (pos - myPos).Magnitude,
+                        })
+                    end
+                end
+            end
+        end
+    end)
+    table.sort(out, function(a, b) return a.dist < b.dist end)
+    return out
+end
+
+-- Tìm prompt / clickdetector của NPC để mở shop
+function Zaka:VendorTrigger(vendor)
+    if not (vendor and vendor.obj) then return nil, nil end
+    local ok, pr = pcall(function()
+        return vendor.obj:FindFirstChildWhichIsA("ProximityPrompt", true)
+    end)
+    if ok and pr then return pr, "prompt" end
+    local ok2, cd = pcall(function()
+        return vendor.obj:FindFirstChildWhichIsA("ClickDetector", true)
+    end)
+    if ok2 and cd then return cd, "click" end
+    local p = self:FindPrompt(vendor.name)
+    if p then return p, "prompt" end
+    return nil, nil
+end
+
+function Zaka:OpenVendor(vendor)
+    if not vendor then return false end
+    self:TP(vendor.pos, true)
+    task.wait(0.35)
+    local trig, kind = self:VendorTrigger(vendor)
+    if trig then
+        if kind == "prompt" then
+            self:FirePrompt(trig)
+        elseif fireclickdetector then
+            pcall(function() fireclickdetector(trig) end)
+        end
+        self:Notify("Mở shop: " .. tostring(vendor.name), "ok")
+        task.wait(0.6)
+        return true
+    end
+    self:Notify("Tới " .. tostring(vendor.name) .. " nhưng không thấy nút mở shop — bấm tay", "warn")
+    return false
+end
+
+function Zaka:TPVendor(kind)
+    local list = self:ScanVendors(kind or "all")
+    if #list == 0 then
+        self:Notify("Không thấy người bán trong map này", "warn")
+        return nil
+    end
+    self:OpenVendor(list[1])
+    return list[1]
+end
+
+function Zaka:StartVendorWatch()
+    if self.VendorThread then return end
+    self.VendorThread = true
+    task.spawn(function()
+        while self.VendorThread do
+            task.wait(self.Cfg.VendorInterval or 8)
+            if self.Cfg.VendorWatch then
+                local ok = pcall(function()
+                    local list = self:ScanVendors("haki")
+                    if #list > 0 and self.Cfg.VendorAutoTP then
+                        local v = list[1]
+                        if (v.pos - (self:HRP() and self:HRP().Position or Vector3.zero)).Magnitude > 40 then
+                            self:OpenVendor(v)
+                        end
+                    end
+                end)
+                if not ok then self:LogLine("Dò người bán lỗi") end
+            end
+        end
+    end)
+end
+
+
+
+-- ===== mở từng loại shop (trái / kiếm / súng / melee / haki) =====
+Zaka.ShopKinds = {
+    fruit = { "blox fruit dealer", "fruit dealer", "blox fruit", "cousin" },
+    sword = { "sword dealer", "blade dealer", "swordsmith", "weapon dealer", "sword merchant" },
+    gun   = { "gun dealer", "gun merchant", "gun shop", "weapon dealer", "weapons dealer" },
+    melee = { "melee dealer", "martial arts", "fighting style", "combat trainer",
+              "black leg", "death step", "karate", "boxing" },
+    haki  = { "haki dealer", "ability dealer", "buso", "observation", "ken dealer" },
+    misc  = { "material", "blacksmith", "craft", "potions", "item dealer" },
+}
+
+Zaka.ShopKindLabel = {
+    fruit = "shop trái ác quỷ",
+    sword = "shop kiếm",
+    gun   = "shop súng",
+    melee = "shop melee / võ",
+    haki  = "shop haki",
+    misc  = "shop vật liệu",
+}
+
+function Zaka:OpenShopKind(kind, silent)
+    local kws = self.ShopKinds[kind]
+    if not kws then
+        self:Notify("Loại shop không hợp lệ", "err")
+        return nil
+    end
+    local label = self.ShopKindLabel[kind] or kind
+    local list = self:ScanVendors(kws)
+    if #list == 0 then
+        if not silent then
+            self:Notify("Không thấy " .. label .. " ở map này", "warn")
+        end
+        return nil
+    end
+    local v = list[1]
+    self:OpenVendor(v)
+    task.wait(0.7)
+    local items = self:ShopTexts()
+    if not silent then
+        local shown = {}
+        for i, t in ipairs(items) do
+            if i > 6 then break end
+            table.insert(shown, t)
+        end
+        if #shown > 0 then
+            self:LogLine(label .. ": " .. table.concat(shown, " | "))
+        end
+        self:Notify("Đã mở " .. label .. " (" .. tostring(v.name) .. ")", "ok")
+    end
+    return v, items
+end
+
+-- Đọc shop đang mở: trả về danh sách chữ đang hiện
+function Zaka:ShopNow()
+    local items = self:ShopTexts()
+    return items
+end
+
+-- ===== kiếm hiếm =====
+Zaka.RareSwords = {
+    "Dark Blade", "Cursed Dual Katana", "True Triple Katana", "Triple Katana",
+    "Saddi", "Shisui", "Yama", "Tushita", "Wando", "Bisento", "Rengoku",
+    "Saber", "Longsword", "Dragonheart", "Buddy Sword", "Canvander",
+    "Saishi", "Koko", "Dark Dagger", "Serpent Bow", "Trident", "Pole",
+    "Shark Saw", "Spikey Trident", "Hallow Scimitar", "Iron Mace", "Cutlass",
+}
+
+function Zaka:RareSwordNames()
+    local out = {}
+    for _, n in ipairs(self.RareSwords) do table.insert(out, n) end
+    for w in string.gmatch(self.Cfg.RareSwordList or "", "([^,]+)") do
+        local n = string.gsub(w, "^%s*(.-)%s*$", "%1")
+        if n ~= "" then table.insert(out, n) end
+    end
+    return out
+end
+
+-- Gom toàn bộ chữ đang hiện trên màn hình (để đọc shop đang bán gì)
+function Zaka:ShopTexts()
+    local out = {}
+    pcall(function()
+        local pg = LP:FindFirstChild("PlayerGui")
+        if not pg then return end
+        for _, d in ipairs(pg:GetDescendants()) do
+            if (d:IsA("TextLabel") or d:IsA("TextButton")) and d.Visible then
+                local t = tostring(d.Text or "")
+                if #t > 1 and #t < 70 then table.insert(out, t) end
+            end
+        end
+    end)
+    return out
+end
+
+function Zaka:RareSwordsInShop()
+    local texts = self:ShopTexts()
+    local found, seen = {}, {}
+    for _, t in ipairs(texts) do
+        local lt = string.lower(t)
+        for _, sword in ipairs(self:RareSwordNames()) do
+            local ls = string.lower(sword)
+            if string.find(lt, ls, 1, true) and not seen[sword] then
+                seen[sword] = true
+                table.insert(found, sword)
+            end
+        end
+    end
+    return found, texts
+end
+
+-- Dò người bán kiếm: TP + mở shop + đọc xem có kiếm hiếm không
+function Zaka:ScanSwordVendors(maxOpen)
+    local vendors = self:ScanVendors("sword")
+    local report = { vendors = vendors, hits = {} }
+    if #vendors == 0 then return report end
+    maxOpen = maxOpen or 4
+    for i = 1, math.min(maxOpen, #vendors) do
+        local v = vendors[i]
+        self:OpenVendor(v)
+        task.wait(0.8)
+        local swords = self:RareSwordsInShop()
+        if #swords > 0 then
+            table.insert(report.hits, { vendor = v, swords = swords })
+            self:Notify("Kiếm hiếm tại " .. tostring(v.name) .. ": " .. table.concat(swords, ", "), "ok")
+            if self.Cfg.HookBoss then
+                self:SendWebhook("Người bán **" .. tostring(v.name) .. "** có: " .. table.concat(swords, ", "))
+            end
+        end
+        task.wait(0.3)
+    end
+    return report
+end
+
+function Zaka:StartSwordWatch()
+    if self.SwordThread then return end
+    self.SwordThread = true
+    task.spawn(function()
+        while self.SwordThread do
+            task.wait(15)
+            if self.Cfg.SwordWatch then
+                local ok = pcall(function()
+                    local r = self:ScanSwordVendors(self.Cfg.SwordAutoOpen and 3 or 0)
+                    self.LastSwordScan = r
+                end)
+                if not ok then self:LogLine("Dò kiếm hiếm lỗi") end
+            end
+        end
+    end)
+end
+
+-- ===== trăng tròn =====
+function Zaka:MoonState()
+    local info = { clock = 0, night = false, full = false, kitsune = false, why = "" }
+    pcall(function()
+        info.clock = tonumber(Lighting.ClockTime) or 0
+        info.night = (info.clock >= 18) or (info.clock <= 6)
+        local attr = Lighting:GetAttribute("FullMoon")
+        if attr ~= nil then
+            info.full = (attr == true)
+            info.why = "thuộc tính FullMoon"
+        end
+    end)
+    pcall(function()
+        for _, name in ipairs({ "Full Moon", "FullMoon", "Moon", "Kitsune Island", "Kitsune Shrine" }) do
+            local obj = workspace:FindFirstChild(name)
+            if obj then
+                local ln = string.lower(name)
+                if string.find(ln, "full", 1, true) then
+                    info.full = true
+                    info.why = "vật thể " .. name
+                elseif string.find(ln, "kitsune", 1, true) then
+                    info.kitsune = true
+                end
+            end
+        end
+    end)
+    -- dự phòng: ban đêm + giờ cao điểm (22h–2h) coi như trăng tròn
+    if not info.full and info.night and (info.clock >= 22 or info.clock <= 2) then
+        info.full = true
+        info.why = string.format("giờ đêm %.1fh", info.clock)
+    end
+    return info
+end
+
+function Zaka:StartMoonWatch()
+    if self.MoonThread then return end
+    self.MoonThread = true
+    task.spawn(function()
+        local wasFull = false
+        while self.MoonThread do
+            task.wait(3)
+            if self.Cfg.MoonWatch then
+                local ok = pcall(function()
+                    local m = self:MoonState()
+                    self.MoonNow = m
+                    if m.full and not wasFull then
+                        wasFull = true
+                        self:Notify("TRĂNG TRÒN xuất hiện (" .. tostring(m.why) .. ")", "warn")
+                        if self.Cfg.HookMoon then
+                            self:SendWebhook("**Trăng tròn** xuất hiện • server " .. tostring(game.JobId))
+                        end
+                        if self.Cfg.MoonAutoTP then
+                            local list = self:ScanVendors("special")
+                            local k = self:FindWorkspace("Kitsune")
+                            if #k > 0 then
+                                self:TP(k[1].pos + Vector3.new(0, self.Cfg.AirHeight or 95, 0), true)
+                                self:Notify("TP tới Kitsune Island", "ok")
+                            elseif #list > 0 then
+                                self:OpenVendor(list[1])
+                            end
+                        end
+                    elseif not m.full and wasFull then
+                        wasFull = false
+                        self:Notify("Trăng tròn kết thúc", "info")
+                    end
+                end)
+                if not ok then self:LogLine("Theo dõi trăng lỗi") end
+            end
+        end
+    end)
+end
+
+---------------------------------------------------------------------------
 -- 34. PANELS (1/2)
 ---------------------------------------------------------------------------
 function Zaka:BuildPanels()
@@ -5347,6 +7973,14 @@ function Zaka:BuildPanels()
         self:StartFarm()
         self:GoTab("Farm")
     end, "primary")
+    self:Button(T.home, "Bật quest loop (farm tự động)", "Xong nhiệm vụ tự nhận nhiệm vụ mới rồi farm tiếp", function()
+        self.Cfg.QuestLoop = true
+        self.Cfg.FarmLevel = true
+        self:RepaintKey("QuestLoop")
+        self:RepaintKey("FarmLevel")
+        self:StartQuestLoop()
+        self:GoTab("Farm")
+    end, "ok")
     self:Button(T.home, "Bật nhặt trái + vật phẩm", "Nhặt mọi thứ rơi gần bạn", function()
         self.Cfg.AutoCollect = true
         self.Cfg.AutoFruit = true
@@ -5459,6 +8093,37 @@ function Zaka:BuildPanels()
         end)
     end, "primary")
 
+    self:Group(T.farm, "Quest loop tự động", "Xong nhiệm vụ → tự nhận nhiệm vụ khác → farm tiếp")
+    local qCard = mk("Frame", {
+        Size = UDim2.new(1, 0, 0, 44),
+        BackgroundColor3 = Theme.card,
+        BorderSizePixel = 0,
+        Parent = T.farm,
+    })
+    corner(qCard, 9)
+    stroke(qCard, Theme.line, 1, 0.5)
+    local qLbl = mk("TextLabel", {
+        Size = UDim2.new(1, -18, 1, -10),
+        Position = UDim2.fromOffset(9, 5),
+        BackgroundTransparency = 1,
+        Font = Enum.Font.Code,
+        TextSize = 9.5,
+        TextColor3 = Theme.accent,
+        TextXAlignment = Enum.TextXAlignment.Left,
+        TextYAlignment = Enum.TextYAlignment.Top,
+        TextWrapped = true,
+        Text = "Chưa chạy quest loop",
+        Parent = qCard,
+    })
+    self.Gui.QuestLbl = qLbl
+
+    self:Toggle(T.farm, "QuestLoop", "Auto quest loop", "Đủ nhiệm vụ là tự trả + nhận quest mới, lặp mãi", function(v)
+        if v then self:StartQuestLoop() end
+    end)
+    self:Toggle(T.farm, "QuestAutoMove", "Tự bay tới chỗ quái của quest", "Không thấy quái là TP tới điểm spawn", nil)
+    self:Toggle(T.farm, "FastMode", "Chế độ farm nhanh", "Giảm delay + spam skill dồn dame", nil)
+    self:Slider(T.farm, "FastKillTime", "Thời gian tối đa 1 con", "Quá giờ thì bỏ, tìm con khác cho khỏi kẹt", 1, 8, 0.5, "s", nil)
+
     self:Group(T.farm, "Farm theo vũ khí", "Tự lấy vũ khí đúng loại trong túi và spam skill")
     self:Chips(T.farm, "WeaponType", "Loại vũ khí", {
         { label = "Trái", value = "Fruit" },
@@ -5558,6 +8223,25 @@ function Zaka:BuildPanels()
         if v then self:StartKenDodge() end
     end)
     self:Slider(T.combat, "KenRadius", "Bán kính bật né", nil, 10, 120, 5, "m", nil)
+
+    self:Group(T.combat, "Hồi máu & thoát hiểm", "Tự uống đồ hồi máu, máu quá thấp thì chạy")
+    self:Toggle(T.combat, "AutoHeal", "Tự hồi máu", "Dùng đồ hồi trong túi khi máu thấp", function(v)
+        if v then self:StartAutoHeal() end
+    end)
+    self:Slider(T.combat, "HealAt", "Hồi máu khi dưới", nil, 5, 90, 5, "%", nil)
+    self:Text(T.combat, "HealKeywords", "Từ khóa đồ hồi máu", "potion,meat,soup,health", nil)
+    self:Toggle(T.combat, "LowHPEscape", "Máu thấp thì chạy ra xa", nil, function(v)
+        if v then self:StartEscape() end
+    end)
+    self:Slider(T.combat, "EscapeAt", "Chạy khi máu dưới", nil, 5, 60, 5, "%", nil)
+    self:Slider(T.combat, "EscapeDist", "Khoảng cách chạy", nil, 60, 900, 20, " m", nil)
+
+    self:Group(T.combat, "Ưu tiên mục tiêu", "Chọn con nào để đánh trước")
+    self:Chips(T.combat, "TargetPriority", "Kiểu chọn", {
+        { label = "Gần nhất", value = "nearest" },
+        { label = "Máu thấp", value = "weak" },
+        { label = "Máu cao", value = "strong" },
+    }, nil)
 
     self:Group(T.combat, "Ngắm bắn", "Khóa tâm vào mục tiêu gần tâm ngắm nhất")
     self:Toggle(T.combat, "Aimbot", "Aimbot (mob / boss)", "Camera tự bám mục tiêu", function(v)
@@ -5666,6 +8350,12 @@ function Zaka:BuildPanels2()
         if v then self:StartFruitSniper() end
     end)
     self:Text(T.fruit, "FruitWatch", "Danh sách trái cần tìm", "Kitsune,Dragon,Leopard", nil)
+    self:Chips(T.fruit, "SniperMinRarity", "Chỉ nhặt trái từ phẩm chất", {
+        { label = "Mọi loại", value = "any" },
+        { label = "Hiếm", value = "rare" },
+        { label = "Legendary", value = "legendary" },
+        { label = "Mythical", value = "mythical" },
+    }, nil)
     self:Slider(T.fruit, "SniperHopAfter", "Không thấy thì đổi server sau", "0 = tắt", 0, 300, 10, "s", nil)
     self:Toggle(T.fruit, "NotifyFruit", "Gửi webhook khi thấy trái", nil, nil)
     self:Toggle(T.fruit, "AutoFruit", "Nhặt luôn khi thấy", nil, function(v)
@@ -5875,6 +8565,9 @@ function Zaka:BuildPanels2()
 
     self:Group(T.set, "Thông báo")
     self:Text(T.set, "Webhook", "Webhook Discord (rỗng = tắt)", "https://discord.com/api/webhooks/...", nil)
+    self:Toggle(T.set, "HookFruit", "Webhook khi thấy trái", nil, nil)
+    self:Toggle(T.set, "HookBoss", "Webhook khi boss xuất hiện", nil, nil)
+    self:Toggle(T.set, "HookRaid", "Webhook khi raid xong", nil, nil)
     self:Button(T.set, "Gửi thử webhook", nil, function()
         if self.Cfg.Webhook == "" then
             self:Notify("Chưa nhập webhook", "warn")
@@ -5883,6 +8576,62 @@ function Zaka:BuildPanels2()
             self:Notify("Đã gửi thử", "ok")
         end
     end)
+
+    self:Group(T.set, "Giao diện", "Thu phóng, thu gọn, thông báo")
+    self:Slider(T.set, "GuiScale", "Tỉ lệ cửa sổ", "0.6 = nhỏ gọn, 1.6 = to rõ", 0.6, 1.6, 0.1, "x", function(v)
+        if self.Gui and self.Gui.ApplyScale then self.Gui.ApplyScale(v) end
+    end)
+    self:Toggle(T.set, "ShowHints", "Hiện ghi chú hướng dẫn", "Tắt cho gọn", nil)
+    self:Toggle(T.set, "ToastEnabled", "Hiện thông báo nổi", nil, nil)
+    self:Toggle(T.set, "ConfirmStop", "Xác nhận 2 lần khi dừng tất cả", "Tránh bấm nhầm", nil)
+    self:Slider(T.set, "AutoSaveEvery", "Tự lưu cấu hình mỗi", nil, 10, 180, 5, "s", nil)
+    self:Button(T.set, "Thu gọn thành ô nhỏ", "Bấm vào ô Z để mở lại", function()
+        if self.Gui and self.Gui.SetOpen then self.Gui.SetOpen(false) end
+    end)
+    self:Button(T.set, "Đưa giao diện về 100%", nil, function()
+        if self.Gui and self.Gui.ApplyScale then self.Gui.ApplyScale(1) end
+        self:Notify("Đã đưa tỉ lệ về 100%", "ok")
+    end)
+
+    self:Group(T.set, "An toàn", "Không đánh người trong danh sách + quay lại chỗ farm")
+    self:Text(T.set, "Whitelist", "Danh sách KHÔNG đánh (cách nhau dấu phẩy)", "Tên bạn bè, VD: Minh, Nam", nil)
+    self:Toggle(T.set, "AutoReturnSpot", "Tự quay lại chỗ farm sau khi chết", nil, nil)
+    self:Button(T.set, "Lưu chỗ farm hiện tại", nil, function()
+        self:SaveSpot()
+    end)
+
+    self:Group(T.set, "Sao lưu cấu hình", "Copy sang máy khác: Xuất → dán → Nhập")
+    local cfgBox = mk("TextBox", {
+        Size = UDim2.new(1, 0, 0, 56),
+        BackgroundColor3 = Color3.fromRGB(15, 19, 27),
+        BorderSizePixel = 0,
+        Font = Enum.Font.Code,
+        TextSize = 9,
+        TextColor3 = Theme.muted,
+        PlaceholderText = "Dán JSON cấu hình vào đây...",
+        PlaceholderColor3 = Theme.dim,
+        Text = "",
+        TextWrapped = true,
+        ClearTextOnFocus = false,
+        TextXAlignment = Enum.TextXAlignment.Left,
+        TextYAlignment = Enum.TextYAlignment.Top,
+        Parent = T.set,
+    })
+    corner(cfgBox, 8)
+    pad(cfgBox, 8, 6, 8, 6)
+    self:Reg(T.set, cfgBox, "json cấu hình sao lưu")
+    self:Button(T.set, "Xuất cấu hình (copy)", "Đưa JSON vào ô trên + clipboard", function()
+        cfgBox.Text = self:ExportConfig()
+        self:Notify("Đã xuất cấu hình", "ok")
+    end)
+    self:Button(T.set, "Nhập cấu hình từ ô trên", "Ghi đè cấu hình hiện tại", function()
+        local ok, n = self:ImportConfig(cfgBox.Text)
+        if ok then
+            self:Notify("Đã nhập " .. tostring(n) .. " mục cấu hình", "ok")
+        else
+            self:Notify("JSON không hợp lệ", "err")
+        end
+    end, "primary")
 
     self:Group(T.set, "Code")
     self:Text(T.set, "Codes", "Danh sách code, cách nhau dấu phẩy", "VD: SUB2GAMERROBOT, KITT_RESET", nil)
@@ -5940,6 +8689,603 @@ function Zaka:BuildPanels2()
         self:Unload()
     end, "danger")
     self:Hint(T.set, "Cấu hình lưu ở file ZakaHub_BloxFruits_v3.json trong thư mục executor. Xoá file đó = reset sạch.")
+
+    self.Panels = T
+    return T
+end
+
+---------------------------------------------------------------------------
+-- 35.5 PANELS v4 — menu tách riêng, không nhồi hết vào một bảng
+---------------------------------------------------------------------------
+function Zaka:BuildPanels3()
+    local T = self.Panels
+
+    -------------------------------------------------------------------------
+    -- ESP
+    -------------------------------------------------------------------------
+    T.esp = self:Tab("ESP", "Đồng hồ xuất hiện • màu phẩm chất • hồ sơ người chơi", "◉")
+
+    self:Group(T.esp, "Vật thể trong map", "Bật cái nào hiện nhãn cái đó")
+    self:Toggle(T.esp, "ESPFruit", "ESP trái ác quỷ", "Trái hiếm trở lên: tên 7 sắc cầu vồng, kèm số mét", nil)
+    self:Toggle(T.esp, "ESPChest", "ESP rương", nil, nil)
+    self:Toggle(T.esp, "ESPBoss", "ESP boss", "Kèm đồng hồ thời gian boss đã xuất hiện", nil)
+    self:Toggle(T.esp, "ESPDrop", "ESP vật phẩm / vũ khí rơi", "Hiện tên + thời gian xuất hiện", nil)
+    self:Toggle(T.esp, "ESPBone", "ESP xương", "Xương rơi khi farm skeleton", nil)
+    self:Toggle(T.esp, "ESPNPC", "ESP NPC", nil, nil)
+
+    self:Group(T.esp, "Người chơi", "Tên • level • icon vũ khí đang cầm • bounty")
+    self:Toggle(T.esp, "ESPPlayer", "ESP người chơi", "Hiện cả melee / kiếm / trái / súng đang dùng", nil)
+    self:Toggle(T.esp, "ESPPlayerInfo", "Hiện chi tiết người chơi", "Tắt = chỉ hiện tên + số mét cho nhẹ máy", nil)
+    self:Slider(T.esp, "PlayerESPRange", "Tầm ESP người chơi", "Xa hơn = nặng hơn", 200, 10000, 200, " m", nil)
+
+    self:Group(T.esp, "Đồng hồ & màu", "Thời gian xuất hiện + 7 sắc cầu vồng")
+    self:Toggle(T.esp, "ESPTimer", "Hiện thời gian xuất hiện", "Boss / trái / vật phẩm hiếm: ⏱ 1m20s", nil)
+    self:Toggle(T.esp, "ESPRainbow", "Trái hiếm trở lên: tên cầu vồng", "Trái thường vẫn màu bình thường", nil)
+    self:Toggle(T.esp, "ESPDist", "Hiện số mét tới bản thân", nil, nil)
+    self:Slider(T.esp, "ESPLimit", "Số nhãn tối đa", "Máy yếu để 30-40", 10, 200, 5, " nhãn", nil)
+    self:Button(T.esp, "Xoá toàn bộ nhãn ESP", nil, function()
+        self:ClearESP()
+        self.SeenAt = {}
+        self:Notify("Đã xoá nhãn ESP", "ok")
+    end)
+    self:Hint(T.esp, "Màu theo phẩm chất: trái thường = trắng, hiếm / legendary / mythical = 7 sắc cầu vồng đổi màu liên tục. Đồng hồ đếm từ lúc máy bạn nhìn thấy vật đó, không phải giờ spawn của server.")
+
+    -------------------------------------------------------------------------
+    -- ĐÁNH QUÁI
+    -------------------------------------------------------------------------
+    T.fight = self:Tab("Đánh quái", "Farm trên không, spam trái, combo, melee liên tục", "⚔")
+
+    self:Group(T.fight, "Farm trên không", "Đánh 1 cái từng con → bay lên trời → đánh từ trên xuống")
+    self:Toggle(T.fight, "AirFarm", "Bật farm trên không", "Áp dụng cho melee, kiếm và trái", function(v)
+        if v then self:StartAirFarm() end
+    end)
+    self:Slider(T.fight, "AirHeight", "Độ cao bay", "Cao quá thì hitbox không tới", 20, 300, 5, " stud", nil)
+    self:Toggle(T.fight, "AirGatherHit", "Gom quái trước khi bay", "TP sát từng con đánh 1 cái cho tụ lại", nil)
+    self:Toggle(T.fight, "AirKeepHeight", "Giữ độ cao khi đánh", nil, nil)
+
+    self:Group(T.fight, "Farm bằng trái ác quỷ", "Spam skill 1 → cuối, tự ngắm, hồi chiêu là dùng")
+    self:Toggle(T.fight, "FruitFarm", "Bật farm bằng trái", nil, function(v)
+        if v then self:StartFruitFarm() end
+    end)
+    self:Slider(T.fight, "FruitSkillCount", "Spam tới chiêu thứ", "Trái thường có 4 chiêu, thức tỉnh có 5", 1, 6, 1, "", nil)
+    self:Toggle(T.fight, "FruitAimMode", "Tự ngắm vào quái", "Xoay camera + mặt về mục tiêu", nil)
+    self:Slider(T.fight, "KeepRange", "Khoảng cách đứng đánh", nil, 3, 30, 1, " m", nil)
+
+    self:Group(T.fight, "Melee đánh thường liên tục", "Không nghỉ, không chờ skill")
+    self:Toggle(T.fight, "MeleeSpam", "Auto đánh thường liên tục", "Tự cầm melee và bấm M1 không dừng", function(v)
+        if v then self:StartMeleeSpam() end
+    end)
+    self:Slider(T.fight, "M1Delay", "Nghỉ giữa 2 đòn", "0.1 = nhanh, dễ lỗi hitbox", 0.05, 1, 0.05, "s", nil)
+
+    self:Group(T.fight, "Combo melee + trái + kiếm", "Đổi vũ khí liên tục trong một đòn")
+    self:Toggle(T.fight, "ComboMode", "Bật combo", nil, function(v)
+        if v then self:StartCombo() end
+    end)
+    self:Text(T.fight, "ComboOrder", "Thứ tự vũ khí trong combo", "Melee,Fruit,Sword", nil)
+
+    self:Group(T.fight, "Ghim tâm mục tiêu", "Khóa vào 1 con / 1 người và bám theo")
+    self:Toggle(T.fight, "TargetLock", "Ghim tâm", nil, function(v)
+        if v then self:StartTargetLock() end
+    end)
+    self:Text(T.fight, "LockName", "Tên mục tiêu cần ghim", "VD: Bandit hoặc tên người chơi", nil)
+    self:Toggle(T.fight, "LockTP", "TP bám theo mục tiêu", "Tắt = chỉ xoay tâm", nil)
+    self:Button(T.fight, "Ghim mục tiêu gần nhất", "Lấy con quái gần bạn nhất", function()
+        local m = self:NearestMob(self.Cfg.FarmRadius or 1200)
+        if m then
+            self.Cfg.LockName = m.name
+            self:Notify("Đã ghim: " .. m.name, "ok")
+        else
+            self:Notify("Không thấy quái quanh đây", "warn")
+        end
+    end)
+
+    self:Group(T.fight, "Tốc độ & dame thật", "Nhanh nhưng phải trừ máu thật")
+    self:Chips(T.fight, "FarmSpeed", "Chế độ farm", {
+        { label = "Nhanh", value = "fast" },
+        { label = "Cân bằng", value = "mid" },
+        { label = "An toàn", value = "safe" },
+    }, function(v)
+        if v == "fast" then
+            self.Cfg.M1Delay = 0.09
+            self.Cfg.SkillDelay = 0.12
+            self.Cfg.SkillCooldown = 0.9
+            self.Cfg.Stealth = false
+        elseif v == "mid" then
+            self.Cfg.M1Delay = 0.14
+            self.Cfg.SkillDelay = 0.2
+            self.Cfg.SkillCooldown = 1.1
+        else
+            self.Cfg.M1Delay = 0.25
+            self.Cfg.SkillDelay = 0.35
+            self.Cfg.SkillCooldown = 1.5
+            self.Cfg.Stealth = true
+        end
+        self:RepaintKey("M1Delay", true)
+        self:RepaintKey("SkillDelay", true)
+        self:RepaintKey("SkillCooldown", true)
+        self:RepaintKey("Stealth", true)
+        self:Notify("Đã đổi tốc độ farm: " .. tostring(v), "info")
+    end)
+    self:Toggle(T.fight, "RealDamageCheck", "Kiểm tra dame thật", "Không trừ máu thì đổi vũ khí, tránh đánh suông", nil)
+    self:Slider(T.fight, "FarmRadius", "Bán kính tìm quái", nil, 100, 4000, 50, " m", nil)
+    self:Slider(T.fight, "HPStop", "Dừng khi máu dưới", nil, 0, 90, 5, "%", nil)
+    self:Button(T.fight, "Test dame 1 con gần nhất", "Kiểm tra có trừ máu thật không", function()
+        local m = self:NearestMob(self.Cfg.FarmRadius or 1200)
+        if not m then
+            self:Notify("Không thấy quái", "warn")
+            return
+        end
+        task.spawn(function()
+            local res, swings = self:KillTargetPro({ model = m.model, part = m.part, hum = m.hum, name = m.name }, 4)
+            self:Notify("Test: " .. tostring(res) .. " • " .. tostring(swings) .. " cú", res == "dead" and "ok" or "warn")
+        end)
+    end, "primary")
+    self:Hint(T.fight, "Farm trên không = gom quái bằng TP rồi đánh từ trên xuống, hợp với trái và kiếm. Nếu quái không mất máu: tăng 'Khoảng cách đứng đánh' lên 10-14, kiểm tra đã cầm đúng vũ khí chưa.")
+
+    -------------------------------------------------------------------------
+    -- NGƯỜI CHƠI
+    -------------------------------------------------------------------------
+    T.players = self:Tab("Người chơi", "TP, săn, bounty, đi theo, danh sách server", "☺")
+
+    self:Group(T.players, "Server hiện tại", "Đếm người + hồ sơ từng người")
+    local plCard = mk("Frame", {
+        Size = UDim2.new(1, 0, 0, 96),
+        BackgroundColor3 = Theme.card,
+        BorderSizePixel = 0,
+        Parent = T.players,
+    })
+    corner(plCard, 9)
+    stroke(plCard, Theme.line, 1, 0.5)
+    local plLbl = mk("TextLabel", {
+        Size = UDim2.new(1, -18, 1, -12),
+        Position = UDim2.fromOffset(9, 6),
+        BackgroundTransparency = 1,
+        Font = Enum.Font.Code,
+        TextSize = 9,
+        TextColor3 = Theme.muted,
+        TextXAlignment = Enum.TextXAlignment.Left,
+        TextYAlignment = Enum.TextYAlignment.Top,
+        TextWrapped = true,
+        Text = "Bấm 'Quét server' để xem danh sách",
+        Parent = plCard,
+    })
+    self:Button(T.players, "Quét server", "Đếm số người + level + bounty + vũ khí", function()
+        local lines = {}
+        table.insert(lines, "Tổng: " .. tostring(#Players:GetPlayers()) .. " người")
+        for _, snap in ipairs(self:PlayerCacheRefresh()) do
+            table.insert(lines, string.format("%s • Lv %d • ☠%s • %s",
+                tostring(snap.name), snap.level or 0, tostring(snap.bountyText),
+                tostring(snap.sword or snap.fruit or snap.melee or snap.gun or "?")))
+        end
+        plLbl.Text = table.concat(lines, "\n")
+        self:LogLine("Server có " .. tostring(#Players:GetPlayers()) .. " người chơi")
+    end, "primary")
+
+    self:Group(T.players, "TP & săn người chơi", "Chỉ dùng ở server của bạn")
+    self:Button(T.players, "TP tới người gần nhất", nil, function()
+        local snap = self:NearestPlayer(100000)
+        if snap then
+            self:TP(snap.pos, true)
+            self:Notify("TP tới " .. snap.name, "ok")
+        else
+            self:Notify("Server không có người khác", "warn")
+        end
+    end)
+    self:Text(T.players, "TPPlayer", "TP theo tên người chơi", "Nhập tên rồi Enter", function(v)
+        if v and v ~= "" then self:TPToPlayer(v) end
+    end)
+    self:Toggle(T.players, "HuntPlayers", "Săn người chơi", "TP tới và đánh liên tục", function(v)
+        if v then self:StartHunt() end
+    end)
+    self:Toggle(T.players, "HuntSkipFriends", "Bỏ qua bạn bè", nil, nil)
+    self:Slider(T.players, "PvPRadius", "Bán kính tìm người chơi", nil, 50, 5000, 50, " m", nil)
+    self:Toggle(T.players, "BountyHunt", "Chỉ săn người có bounty", nil, nil)
+    self:Slider(T.players, "BountyMin", "Bounty tối thiểu", nil, 0, 50000000, 100000, "", nil)
+
+    self:Group(T.players, "Đi theo người chơi", "Bám đuôi, giữ khoảng cách")
+    self:Toggle(T.players, "FollowPlayer", "Bật đi theo", nil, function(v)
+        if v then self:StartFollow() end
+    end)
+    self:Text(T.players, "FollowName", "Tên người cần đi theo", "Rỗng = người gần nhất", nil)
+    self:Slider(T.players, "FollowGap", "Khoảng cách giữ", nil, 3, 60, 1, " m", nil)
+
+    -------------------------------------------------------------------------
+    -- BOSS & BIỂN
+    -------------------------------------------------------------------------
+    T.boss = self:Tab("Boss & Biển", "Đồng hồ boss, TP boss, sea beast", "☠")
+
+    self:Group(T.boss, "Boss", "Thời gian + TP săn")
+    self:Toggle(T.boss, "ESPBoss", "ESP boss + đồng hồ", nil, nil)
+    self:Toggle(T.boss, "BossTimer", "Ước lượng hồi sinh trên ESP", "Hiện 'hồi ~Xm' cho boss có mốc", nil)
+    self:Toggle(T.boss, "BossWatch", "Báo khi boss xuất hiện", "Thông báo + webhook", nil)
+    self:Toggle(T.boss, "BossTP", "Auto TP săn boss", "Bay tới boss gần nhất và đánh", function(v)
+        if v then self:StartBossTP() end
+    end)
+    self:Toggle(T.boss, "AutoBoss", "Auto boss cũ (đánh từ xa)", nil, function(v)
+        if v then self:StartBoss() end
+    end)
+    self:Button(T.boss, "TP tới boss gần nhất", nil, function()
+        local w = self:WorldData()
+        if #w.bosses == 0 then
+            self:Notify("Không thấy boss trong map này", "warn")
+            return
+        end
+        self:TP(w.bosses[1].pos, true)
+        self:Notify("TP tới boss: " .. w.bosses[1].name, "ok")
+    end, "primary")
+    self:Button(T.boss, "Quét boss + thời gian xuất hiện", nil, function()
+        local w = self:WorldData()
+        if #w.bosses == 0 then
+            self:Notify("Không thấy boss", "warn")
+            return
+        end
+        for _, b in ipairs(w.bosses) do
+            local key = "boss_" .. tostring(b.obj)
+            local age = self.SeenAt[key] and (os.clock() - self.SeenAt[key]) or 0
+            self:LogLine(string.format("%s • đã thấy %s • cách %dm", b.name, self:FmtClock(age),
+                math.floor((b.pos - (self:HRP() and self:HRP().Position or Vector3.zero)).Magnitude)))
+        end
+        self:Notify("Đã ghi " .. tostring(#w.bosses) .. " boss vào Nhật ký", "ok")
+    end)
+
+    self:Group(T.boss, "Biển / sea beast", "Săn quái biển và tàu")
+    self:Toggle(T.boss, "SeaHunt", "Săn sea beast", "TP tới sea beast gần nhất", function(v)
+        if v then self:StartSeaHunt() end
+    end)
+    self:Slider(T.boss, "SeaRadius", "Bán kính tìm sea beast", nil, 500, 20000, 500, " m", nil)
+    self:Toggle(T.boss, "SeaFarm", "Farm sea cũ", nil, function(v)
+        if v then self:StartSeaFarm() end
+    end)
+    self:Button(T.boss, "Bay ra biển", "Bay lên mặt nước để đi thuyền", function()
+        self:TPSea()
+    end)
+
+    -------------------------------------------------------------------------
+    -- RAID
+    -------------------------------------------------------------------------
+    T.raid = self:Tab("Raid", "Đảo này xong → bay sang đảo kế → cuối raid nâng trái", "◇")
+
+    self:Group(T.raid, "Raid pro", "Tự bấm máy raid, dọn từng đảo, sang đảo tiếp")
+    self:Toggle(T.raid, "RaidPro", "Bật raid pro", nil, function(v)
+        if v then self:StartRaidPro() end
+    end)
+    self:Toggle(T.raid, "RaidIslandHop", "Tự sang đảo tiếp theo", "Hết quái → tìm cổng/prompt đảo kế", nil)
+    self:Toggle(T.raid, "RaidFruitBoost", "Cuối raid nâng cấp trái", "Bấm F + remote nâng trái, rồi dừng", nil)
+    self:Button(T.raid, "Vào raid ngay (1 lần)", nil, function()
+        self:RaidStep(true)
+    end, "primary")
+    self:Button(T.raid, "Nâng trái ngay (bấm F)", nil, function()
+        self:RaidFruitBoost()
+    end)
+    self:Group(T.raid, "Raid cũ")
+    self:Toggle(T.raid, "RaidLoop", "Auto raid lặp", nil, function(v)
+        if v then self:StartRaidLoop() end
+    end)
+    self:Hint(T.raid, "Raid pro dựa vào prompt thật trong map (Next / Island / Continue). Nếu game đổi tên nút, bấm tay 1 lần rồi bật lại. Chip raid phải có sẵn trong túi.")
+
+    -------------------------------------------------------------------------
+    -- BẢN ĐỒ
+    -------------------------------------------------------------------------
+    T.map = self:Tab("Bản đồ", "TP đảo kiểu bay trên trời • ra biển", "▤")
+
+    self:Group(T.map, "TP theo tên", "Nhập tên đảo bất kỳ")
+    self:Text(T.map, "MapName", "Tên đảo", "VD: Hydra, Castle, Great Tree", function(v)
+        if v and v ~= "" then self:TPIslandByName(v) end
+    end)
+    self:Button(T.map, "TP ra biển / bay lên", nil, function()
+        self:TPSea()
+    end)
+    self:Button(T.map, "Bay ra biển (bật Fly luôn)", "Đi trên mặt nước bằng fly tốc độ thấp", function()
+        local hum = self:Hum()
+        if hum then hum.PlatformStand = false end
+        self.Cfg.Fly = true
+        self:RepaintKey("Fly")
+        self:StartFly()
+        task.wait(0.2)
+        self:TPSea()
+        self:Notify("Đã bật Fly — kéo cần để bay trên biển", "ok")
+    end)
+    self:Slider(T.map, "AirHeight", "Độ cao khi bay tới đảo", nil, 20, 300, 5, " stud", nil)
+
+    local function islandButtons(sea, title)
+        self:Group(T.map, title, "TP tới đảo, tự bay trên trời rồi hạ xuống")
+        for i, isl in ipairs(self.Islands) do
+            if isl.sea == sea then
+                self:Button(T.map, isl.name, nil, function()
+                    self:TPIsland(i)
+                end)
+            end
+        end
+    end
+    islandButtons(1, "Biển 1 (First Sea)")
+    islandButtons(2, "Biển 2 (Second Sea)")
+    islandButtons(3, "Biển 3 (Third Sea)")
+
+    -------------------------------------------------------------------------
+    -- TIỆN ÍCH
+    -------------------------------------------------------------------------
+    T.util = self:Tab("Tiện ích", "Code, quest hiếm, nâng vũ khí, farm xương", "✧")
+
+    self:Group(T.util, "Auto code", "Tự bỏ qua code hết hạn / đã dùng")
+    self:Toggle(T.util, "AutoCode", "Nhập code tự động", "Chạy 1 lần, tự lưu code đã dùng", function(v)
+        if v then self:AutoCodeStep() end
+    end)
+    self:Text(T.util, "Codes", "Code thêm (cách nhau dấu phẩy)", "TENCODE hoặc TENCODE|2026-12-31", nil)
+    self:Button(T.util, "Xem danh sách code + hạn", nil, function()
+        local n = 0
+        for _, c in ipairs(self.CodeList) do
+            local state = self:CodeExpired(c.exp) and "HẾT HẠN" or "còn dùng"
+            self:LogLine(string.format("%s • %s • %s", c.code, tostring(c.exp or "?"), state))
+            n = n + 1
+        end
+        self:Notify("Có " .. n .. " code trong danh sách (xem Nhật ký)", "info")
+    end)
+
+    self:Group(T.util, "Quest hiếm / quest ẩn", "Tìm prompt rare / hidden / cursed")
+    self:Toggle(T.util, "AutoRareQuest", "Auto nhận quest hiếm", nil, function(v)
+        if v then self:StartRareQuest() end
+    end)
+    self:Text(T.util, "RareQuestList", "Từ khóa quest cần tìm", "Rare,Hidden,Cursed,Legendary", nil)
+
+    self:Group(T.util, "Nâng cấp vũ khí", "Bấm Blacksmith / bảng nâng cấp")
+    self:Toggle(T.util, "AutoWeaponUpgrade", "Auto nâng cấp vũ khí", nil, function(v)
+        if v then self:StartUpgrade() end
+    end)
+    self:Text(T.util, "UpgradeKeywords", "Từ khóa NPC nâng cấp", "Blacksmith,Upgrade", nil)
+
+    self:Group(T.util, "Farm xương", "Xương rơi từ skeleton / zombie")
+    self:Toggle(T.util, "BoneFarm", "Auto farm xương", "Đánh mob rơi xương + nhặt xương", function(v)
+        if v then self:StartBones() end
+    end)
+
+    self:Group(T.util, "Chống lag / chống văng", "Dọn hiệu ứng + bộ nhớ")
+    self:Toggle(T.util, "CrashGuardPro", "Chống lag / văng nâng cao", "FPS thấp tự hạ đồ họa", nil)
+    self:Slider(T.util, "ClearMemoryEvery", "Dọn bộ nhớ mỗi", "0 = tắt", 0, 60, 5, " phút", nil)
+    self:Button(T.util, "Dọn rác ngay", nil, function()
+        self:CleanEffects()
+        collectgarbage("collect")
+        self:Notify("Đã dọn hiệu ứng + bộ nhớ", "ok")
+    end)
+
+    self.Panels = T
+    return T
+end
+
+---------------------------------------------------------------------------
+-- 35.6 PANELS v4.2 — người bán + trăng tròn
+---------------------------------------------------------------------------
+function Zaka:BuildPanels4()
+    local T = self.Panels
+
+    T.vendor = self:Tab("Người bán", "Dò chỗ bán haki / vật phẩm đặc biệt • trăng tròn", "◍")
+
+    self:Group(T.vendor, "Mở shop", "Bấm là tự TP tới người bán + mở bảng bán")
+    self:Button(T.vendor, "Mở shop trái ác quỷ", "Blox Fruit Dealer", function()
+        self:OpenShopKind("fruit")
+    end, "primary")
+    self:Button(T.vendor, "Mở shop kiếm", "Sword / Blade Dealer", function()
+        self:OpenShopKind("sword")
+    end)
+    self:Button(T.vendor, "Mở shop súng", "Gun Dealer", function()
+        self:OpenShopKind("gun")
+    end)
+    self:Button(T.vendor, "Mở shop melee / võ", "Martial arts / fighting style", function()
+        self:OpenShopKind("melee")
+    end)
+    self:Button(T.vendor, "Mở shop haki", "Haki / Ability Dealer", function()
+        self:OpenShopKind("haki")
+    end)
+    self:Button(T.vendor, "Xem shop đang mở bán gì", "Đọc chữ trên bảng shop", function()
+        local items = self:ShopNow()
+        if #items == 0 then
+            self:Notify("Chưa có shop nào mở hoặc shop trống", "warn")
+            return
+        end
+        local shown = {}
+        for i, t in ipairs(items) do
+            if i > 10 then break end
+            table.insert(shown, t)
+        end
+        self:Notify("Shop: " .. table.concat(shown, " • "), "info")
+        for _, t in ipairs(shown) do self:LogLine("shop: " .. tostring(t)) end
+    end)
+
+    self:Group(T.vendor, "Người bán haki", "Buso / Ken / Geppo / Soru")
+    local hakiCard = mk("Frame", {
+        Size = UDim2.new(1, 0, 0, 52),
+        BackgroundColor3 = Theme.card,
+        BorderSizePixel = 0,
+        Parent = T.vendor,
+    })
+    corner(hakiCard, 9)
+    stroke(hakiCard, Theme.line, 1, 0.5)
+    local hakiLbl = mk("TextLabel", {
+        Size = UDim2.new(1, -18, 1, -10),
+        Position = UDim2.fromOffset(9, 5),
+        BackgroundTransparency = 1,
+        Font = Enum.Font.Code,
+        TextSize = 9,
+        TextColor3 = Theme.muted,
+        TextXAlignment = Enum.TextXAlignment.Left,
+        TextYAlignment = Enum.TextYAlignment.Top,
+        TextWrapped = true,
+        Text = "Bấm 'Dò người bán haki' để quét map",
+        Parent = hakiCard,
+    })
+    self:Button(T.vendor, "Dò người bán haki", "Quét NPC bán haki trong map hiện tại", function()
+        local list = self:ScanVendors("haki")
+        if #list == 0 then
+            hakiLbl.Text = "Không thấy người bán haki ở map này"
+            self:Notify("Không thấy người bán haki — thử đổi biển/đảo", "warn")
+            return
+        end
+        local lines = {}
+        for i, v in ipairs(list) do
+            if i > 5 then break end
+            table.insert(lines, string.format("%s • %dm", v.name, math.floor(v.dist)))
+        end
+        hakiLbl.Text = table.concat(lines, "\n")
+        self:Notify("Thấy " .. tostring(#list) .. " chỗ bán haki", "ok")
+    end, "primary")
+    self:Button(T.vendor, "TP tới người bán haki gần nhất", "Bay tới và bấm mở shop", function()
+        self:TPVendor("haki")
+    end)
+
+    self:Group(T.vendor, "Vật phẩm đặc biệt / khó tìm", "Peddler, trader, shop sự kiện, đồ hiếm")
+    local specCard = mk("Frame", {
+        Size = UDim2.new(1, 0, 0, 52),
+        BackgroundColor3 = Theme.card,
+        BorderSizePixel = 0,
+        Parent = T.vendor,
+    })
+    corner(specCard, 9)
+    stroke(specCard, Theme.line, 1, 0.5)
+    local specLbl = mk("TextLabel", {
+        Size = UDim2.new(1, -18, 1, -10),
+        Position = UDim2.fromOffset(9, 5),
+        BackgroundTransparency = 1,
+        Font = Enum.Font.Code,
+        TextSize = 9,
+        TextColor3 = Theme.muted,
+        TextXAlignment = Enum.TextXAlignment.Left,
+        TextYAlignment = Enum.TextYAlignment.Top,
+        TextWrapped = true,
+        Text = "Bấm 'Dò vật phẩm đặc biệt' để quét map",
+        Parent = specCard,
+    })
+    self:Button(T.vendor, "Dò vật phẩm đặc biệt", "Peddler / trader / shop sự kiện / đồ hiếm", function()
+        local list = self:ScanVendors("special")
+        if #list == 0 then
+            specLbl.Text = "Không thấy người bán đặc biệt ở map này"
+            self:Notify("Không thấy người bán đặc biệt", "warn")
+            return
+        end
+        local lines = {}
+        for i, v in ipairs(list) do
+            if i > 6 then break end
+            table.insert(lines, string.format("%s • %dm", v.name, math.floor(v.dist)))
+        end
+        specLbl.Text = table.concat(lines, "\n")
+        self:Notify("Thấy " .. tostring(#list) .. " chỗ bán đặc biệt", "ok")
+    end, "primary")
+    self:Button(T.vendor, "TP tới chỗ bán đặc biệt gần nhất", nil, function()
+        self:TPVendor("special")
+    end)
+
+    self:Group(T.vendor, "Kiếm hiếm", "Mở shop người bán kiếm rồi đọc xem đang bán kiếm gì")
+    local swordCard = mk("Frame", {
+        Size = UDim2.new(1, 0, 0, 56),
+        BackgroundColor3 = Theme.card,
+        BorderSizePixel = 0,
+        Parent = T.vendor,
+    })
+    corner(swordCard, 9)
+    stroke(swordCard, Theme.line, 1, 0.5)
+    local swordLbl = mk("TextLabel", {
+        Size = UDim2.new(1, -18, 1, -10),
+        Position = UDim2.fromOffset(9, 5),
+        BackgroundTransparency = 1,
+        Font = Enum.Font.Code,
+        TextSize = 9,
+        TextColor3 = Theme.muted,
+        TextXAlignment = Enum.TextXAlignment.Left,
+        TextYAlignment = Enum.TextYAlignment.Top,
+        TextWrapped = true,
+        Text = "Bấm 'Dò kiếm hiếm' — script sẽ TP tới từng người bán kiếm, mở shop và đọc tên kiếm",
+        Parent = swordCard,
+    })
+    self:Button(T.vendor, "Dò kiếm hiếm", "TP tới tối đa 4 người bán kiếm, mở shop, đọc món đang bán", function()
+        local r = self:ScanSwordVendors(4)
+        if #r.vendors == 0 then
+            swordLbl.Text = "Không thấy người bán kiếm ở map này"
+            self:Notify("Không thấy người bán kiếm — sang đảo khác thử lại", "warn")
+            return
+        end
+        local lines = { "Người bán kiếm: " .. tostring(#r.vendors) }
+        for i, v in ipairs(r.vendors) do
+            if i > 4 then break end
+            table.insert(lines, string.format("• %s — %dm", v.name, math.floor(v.dist)))
+        end
+        if #r.hits > 0 then
+            for _, h in ipairs(r.hits) do
+                table.insert(lines, "★ " .. tostring(h.vendor.name) .. ": " .. table.concat(h.swords, ", "))
+            end
+        else
+            table.insert(lines, "Không thấy kiếm hiếm trong shop đã mở")
+        end
+        swordLbl.Text = table.concat(lines, "\n")
+        self:Notify(#r.hits > 0 and ("Có kiếm hiếm: " .. table.concat(r.hits[1].swords, ", ")) or "Không thấy kiếm hiếm", #r.hits > 0 and "ok" or "warn")
+    end, "primary")
+    self:Button(T.vendor, "Mở người bán kiếm gần nhất", "TP + bấm mở shop, không quét toàn map", function()
+        local list = self:ScanVendors("sword")
+        if #list == 0 then
+            self:Notify("Không thấy người bán kiếm", "warn")
+            return
+        end
+        self:OpenVendor(list[1])
+        task.wait(0.8)
+        local swords = self:RareSwordsInShop()
+        if #swords > 0 then
+            swordLbl.Text = "Kiếm hiếm: " .. table.concat(swords, ", ")
+            self:Notify("Có: " .. table.concat(swords, ", "), "ok")
+        else
+            swordLbl.Text = "Shop " .. tostring(list[1].name) .. " không có kiếm hiếm"
+        end
+    end)
+    self:Toggle(T.vendor, "SwordWatch", "Tự dò kiếm hiếm mỗi 15s", "Chạy nền, hơi nặng máy", function(v)
+        if v then self:StartSwordWatch() end
+    end)
+    self:Toggle(T.vendor, "SwordAutoOpen", "Tự mở shop khi dò", "Tắt = chỉ liệt kê vị trí", nil)
+    self:Text(T.vendor, "RareSwordList", "Thêm tên kiếm hiếm muốn theo dõi", "VD: Dark Blade, Yama", nil)
+
+    self:Group(T.vendor, "Tự động dò", "Chạy nền, không cần bấm")
+    self:Toggle(T.vendor, "VendorWatch", "Tự dò người bán haki", "Quét lại mỗi vài giây", function(v)
+        if v then self:StartVendorWatch() end
+    end)
+    self:Toggle(T.vendor, "VendorAutoTP", "Tự TP tới khi phát hiện", "Chỉ TP khi ở xa", nil)
+    self:Slider(T.vendor, "VendorInterval", "Giãn cách quét", "Thấp = nặng máy hơn", 4, 30, 2, "s", nil)
+
+    self:Group(T.vendor, "Trăng tròn", "Phát hiện + tự chạy tới Kitsune Island")
+    local moonCard = mk("Frame", {
+        Size = UDim2.new(1, 0, 0, 40),
+        BackgroundColor3 = Theme.card,
+        BorderSizePixel = 0,
+        Parent = T.vendor,
+    })
+    corner(moonCard, 9)
+    stroke(moonCard, Theme.line, 1, 0.5)
+    local moonLbl = mk("TextLabel", {
+        Size = UDim2.new(1, -18, 1, -8),
+        Position = UDim2.fromOffset(9, 4),
+        BackgroundTransparency = 1,
+        Font = Enum.Font.Code,
+        TextSize = 9.5,
+        TextColor3 = Theme.accent,
+        TextXAlignment = Enum.TextXAlignment.Left,
+        TextWrapped = true,
+        Text = "Bấm 'Kiểm tra ngay'",
+        Parent = moonCard,
+    })
+    self:Button(T.vendor, "Kiểm tra trăng ngay", "Đọc giờ trong game + dấu hiệu trăng tròn", function()
+        local m = self:MoonState()
+        moonLbl.Text = string.format("%s • giờ %.1fh • %s",
+            m.full and "TRĂNG TRÒN" or "chưa tròn", m.clock, m.why ~= "" and m.why or "không có dấu hiệu")
+        self:Notify(m.full and "Đang là trăng tròn!" or "Chưa phải trăng tròn", m.full and "ok" or "info")
+    end, "primary")
+    self:Toggle(T.vendor, "MoonWatch", "Theo dõi trăng tròn", "Báo + webhook khi trăng lên", function(v)
+        if v then self:StartMoonWatch() end
+    end)
+    self:Toggle(T.vendor, "MoonAutoTP", "Trăng tròn thì tự TP tới Kitsune", nil, nil)
+    self:Button(T.vendor, "TP tới Kitsune Island", nil, function()
+        local k = self:FindWorkspace("Kitsune")
+        if #k > 0 then
+            self:TP(k[1].pos + Vector3.new(0, self.Cfg.AirHeight or 95, 0), true)
+            self:Notify("TP tới " .. k[1].name, "ok")
+        else
+            self:Notify("Map này không có Kitsune Island", "warn")
+        end
+    end)
+    self:Hint(T.vendor, "Trăng tròn nhận biết theo 3 dấu hiệu: thuộc tính FullMoon của Lighting, vật thể tên 'Full Moon/Moon' trong map, và giờ đêm 22h–2h. Game đổi cơ chế thì chỉnh từ khoá trong code là được.")
 
     self.Panels = T
     return T
