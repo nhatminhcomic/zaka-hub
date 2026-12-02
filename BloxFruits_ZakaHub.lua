@@ -1,3 +1,59 @@
+--[[
+================================================================================
+  ZakaHub  •  Blox Fruits  •  v3.1   (Delta / Arceus / mọi executor Android)
+================================================================================
+  BẢN 3.1 — SỬA LỖI CRASH GIAO DIỆN + NHIỀU LỖI LOGIC
+   • Crash: Chips gán b.Value lên TextButton → script chết ngay ở tab Farm, chỉ có
+     2/10 tab hiện ra, scheduler/ESP/anti-AFK không chạy. Đã sửa (đủ 10 tab).
+   • Quét thế giới nhẹ (không GetDescendants toàn map) + hết nhận nhầm Door/Light
+     là trái ác quỷ; hết TP tới vũ khí của người chơi khác.
+   • Phím skill: không còn gọi keypress(mã Roblox) (Z=122 là F11); dùng VIM trước.
+   • "Dừng tất cả" không còn tắt UseM1/UseSkills; công tắc cập nhật đúng hình.
+   • Nâng tộc: bước lẻ không kích hoạt cả chuỗi; chuỗi không tự chạy lại vô hạn.
+   • Fly đứng yên thì lơ lửng; lưu trái đúng remote; mua trái qua GetFruits /
+     PurchaseRawFruit, auto mua tự dừng khi đã có; quest đọc từ game.
+   • Cửa sổ tự kéo vào màn hình (nút thu nhỏ không còn bị mất).
+================================================================================
+  BẢN 3.0 — SỬA LỖI "CHỈ DỊCH CHUYỂN, KHÔNG ĐÁNH"
+   • M1 cũ chỉ gọi Button1Down mà không nhả chuột → chuột bị giữ, mọi cú
+     đánh sau bị nuốt, quái không mất máu, script chỉ TP qua lại.
+     → Giờ mỗi cú đánh = Activate + click down/up + fallback VIM.
+   • Farm level trước đây KHÔNG trang bị vũ khí và KHÔNG bấm skill, chỉ gọi
+     Attack() khi tay không → không hạ được con nào, nên chỉ thấy TP.
+     → Giờ tự lấy vũ khí trong túi (trái → kiếm → melee) + spam Z/X/C/V.
+   • "Kéo mob" cũ set CFrame lên HumanoidRootPart của quái — quái thuộc
+     server nên bị reset ngay, không gom được.
+     → Giờ gom thật: TP sát từng con rồi quay về điểm neo để chúng chạy theo.
+   • Farm chỉ tìm đúng tên mob trong quest; không khớp tên là đứng im.
+     → Giờ không khớp thì đánh con gần nhất, không bao giờ đứng không.
+   • Xoay mặt về mục tiêu trước khi đánh (hitbox M1 mới ăn).
+   • Kill aura bắn 6 cú liền không nghỉ → nghẽn; đã giới hạn + thêm skill.
+
+  TÍNH NĂNG CHÍNH
+   • Giao diện mới: sidebar icon, thẻ bo góc, thanh tìm kiếm, toast, dashboard
+   • Di chuyển: chạy nhanh (bypass), nhảy cao, nhảy vô hạn, fly, noclip, TP
+   • Farm: level + quest, farm theo vũ khí (trái/kiếm/súng/melee), mastery,
+     auto chia điểm, kéo mob, chống kẹt
+   • Vật phẩm: auto nhặt đồ rơi, auto nhặt trái, auto lưu trái, auto chest
+   • Trái ác quỷ: ESP trái/chest/boss/người, sniper trái, thông báo webhook,
+     auto mở shop, auto MUA TRÁI THEO TÊN + giới hạn giá, auto random trái
+   • Chiến đấu: kill aura, auto haki, né đòn (Ken), AIMBOT, auto boss,
+     sea beast, raid
+   • Nâng tộc V1→V4: trợ thủ tự động từng bước (TP NPC, bấm prompt, chạy
+     checkpoint, đánh boss trial) + chạy liên hoàn, tự dò đúng cấp tộc
+   • Chống ban: stealth, giãn cách ngẫu nhiên, nghỉ định kỳ, chống AFK,
+     chống crash, tự vào lại, ẩn GUI khi chụp
+   • Đồ họa: 3 preset (Siêu nhẹ / Cân bằng / Đẹp), tắt bóng, tắt hạt,
+     giảm texture, xoá phụ kiện, giới hạn FPS, tự hạ đồ họa khi tụt FPS
+
+  CÁCH DÙNG: mở executor -> dán toàn bộ file -> Execute.
+  Phím tắt: RightShift = ẩn/hiện bảng.
+================================================================================
+]]
+
+---------------------------------------------------------------------------
+-- 0. GUARD + COMPAT
+---------------------------------------------------------------------------
 if _G.ZakaHub_Loaded and type(_G.ZakaHub) == "table" and _G.ZakaHub.Unload then
     pcall(function() _G.ZakaHub:Unload() end)
     local t0 = os.clock()
@@ -48,7 +104,7 @@ end
 -- 1. CORE
 ---------------------------------------------------------------------------
 local Zaka = {}
-Zaka.Version = "3.0"
+Zaka.Version = "3.1"
 Zaka.Cfg = {}
 Zaka.Logs = {}
 Zaka.Connections = {}
@@ -225,8 +281,9 @@ function Zaka:ResetConfig()
     for k, v in pairs(DEFAULTS) do
         self.Cfg[k] = v
     end
+    pcall(function() self:RepaintAll() end)
     self:SaveConfig()
-    self:Notify("Đã đưa cấu hình về mặc định")
+    self:Notify("Đã đưa cấu hình về mặc định (thanh trượt/ô nhập cập nhật khi mở lại script)")
 end
 
 ---------------------------------------------------------------------------
@@ -631,35 +688,32 @@ function Zaka:M1()
 end
 
 function Zaka:PressKey(name, hold)
-    local keyName = string.upper(string.gsub(tostring(name or ""), "^%s*(.-)%s*$", "%1"))
+    local keyName = string.upper((string.gsub(tostring(name or ""), "^%s*(.-)%s*$", "%1")))
     local key = Enum.KeyCode[keyName]
     if not key then return false end
     local holdT = hold or 0.05
 
-    -- ưu tiên hàm keypress của executor (ổn định nhất trên Arceus/Delta)
-    if type(keypress) == "function" then
-        local ok = pcall(function()
-            keypress(key.Value)
-            task.wait(holdT)
-            if type(keyrelease) == "function" then keyrelease(key.Value) end
-        end)
-        if ok then return true end
-    end
-
-    -- VIM với gameProcessed = false (bản cũ truyền "game" nên có máy nuốt phím)
-    local ok2 = pcall(function()
-        VIM:SendKeyEvent(true, key, false, false)
-        task.wait(holdT)
-        VIM:SendKeyEvent(false, key, false, false)
-    end)
-    if ok2 then return true end
-
-    local ok3 = pcall(function()
+    -- VIM trước: đây là đường chuẩn của Roblox, chạy được cả trên Delta/Arceus Android.
+    -- (Bản cũ gọi keypress(key.Value) trước: Value của Roblox KHÔNG phải mã phím hệ điều hành,
+    --  ví dụ Z=122 lại là F11 → skill không bao giờ ra và còn bật toàn màn hình.)
+    local ok = pcall(function()
         VIM:SendKeyEvent(true, key, false, game)
         task.wait(holdT)
         VIM:SendKeyEvent(false, key, false, game)
     end)
-    return ok3
+    if ok then return true end
+
+    -- dự phòng: keypress của executor, chỉ với 1 ký tự A-Z / 0-9 (mã VK = mã ASCII viết hoa)
+    if type(keypress) == "function" and #keyName == 1 then
+        local vk = string.byte(keyName)
+        local ok2 = pcall(function()
+            keypress(vk)
+            task.wait(holdT)
+            if type(keyrelease) == "function" then keyrelease(vk) end
+        end)
+        if ok2 then return true end
+    end
+    return false
 end
 
 -- danh sách quái đọc trực tiếp từ game (nhẹ hơn GetDescendants)
@@ -1063,7 +1117,7 @@ Zaka.Bosses = {
     "Cursed Captain", "Rip Indra", "Don Swan", "Order", "Darkbeard", "Longma",
     "Soul Reaper", "Ice Admiral", "Captain Caviar", "Cake Queen", "Cake Prince",
     "Dough King", "Katakuri", "Thunder God", "Stone", "Diamond", "Jeremy",
-    "Smoke Admiral", "Wysper", "Trial God", "Cursed Skeleton", "Reborn Skeleton",
+    "Smoke Admiral", "Wysper", "Trial God", "Cursed Skeleton",
 }
 
 Zaka.Fruits = {
@@ -1148,64 +1202,67 @@ function Zaka:ObjPos(obj)
     return nil
 end
 
+-- tên trái: có chữ "fruit" hoặc dạng nội bộ "Dragon-Dragon" / "T-Rex-T-Rex"
+local function looksLikeFruit(name)
+    local ln = string.lower(tostring(name))
+    if string.find(ln, "fruit", 1, true) then return true end
+    return string.match(tostring(name), "^(.+)%-%1$") ~= nil
+end
+
+-- Quét NHẸ: chỉ đọc con trực tiếp của workspace + vài folder đã biết.
+-- Bản cũ GetDescendants toàn map mỗi 1.2s (hàng chục nghìn part, so 47 tên trái cho từng part):
+--   • nặng/lag/đầy RAM trên điện thoại
+--   • nhận nhầm Door, Light, Dark, Ice, Spin... thành "trái" → ESP/nhặt trái/sniper chạy lung tung
 function Zaka:ScanWorld()
     local w = {
         t = os.clock(), fruits = {}, chests = {}, bosses = {},
         drops = {}, mobs = {}, npcs = {},
     }
     local ok = pcall(function()
-        local scanned = 0
-        for _, v in ipairs(workspace:GetDescendants()) do
-            scanned = scanned + 1
-            if scanned > 25000 then break end
-            if v:IsA("BasePart") or v:IsA("Model") or v:IsA("Tool") then
+        for _, v in ipairs(workspace:GetChildren()) do
+            local isTool = v:IsA("Tool")
+            if (isTool or v:IsA("Model") or v:IsA("BasePart"))
+                and not Players:GetPlayerFromCharacter(v)
+                and not (v:IsA("Model") and v:FindFirstChildOfClass("Humanoid")) then
                 local pos = Zaka:ObjPos(v)
                 if pos then
                     local ln = string.lower(tostring(v.Name))
-                    local isChar = Players:GetPlayerFromCharacter(v) ~= nil
-                    local hum = nil
-                    if v:IsA("Model") then
-                        hum = v:FindFirstChildOfClass("Humanoid")
-                    end
-
-                    -- Rương
-                    if string.find(ln, "chest", 1, true) and not hum then
-                        table.insert(w.chests, { obj = v, pos = pos, name = v.Name })
-                    end
-
-                    -- Trái ác quỷ rơi
-                    local isFruit, fname = hasWord(v.Name, Zaka.Fruits)
-                    if isFruit and not hum and not isChar then
-                        local parentName = v.Parent and string.lower(v.Parent.Name) or ""
-                        if parentName ~= "backpack" and parentName ~= "character" then
-                            table.insert(w.fruits, { obj = v, pos = pos, name = fname })
-                        end
-                    end
-
-                    -- Vật phẩm rơi
-                    if v:IsA("Tool") and not isChar then
+                    if looksLikeFruit(v.Name) and (isTool or v:FindFirstChild("Handle")) then
+                        local _, fname = hasWord(v.Name, Zaka.Fruits)
+                        table.insert(w.fruits, { obj = v, pos = pos, name = fname or v.Name })
+                    elseif isTool then
                         table.insert(w.drops, { obj = v, pos = pos, name = v.Name })
                     end
-
-                    -- Mob / boss
-                    if hum and hum.Health > 0 and not isChar then
-                        local isBoss, bname = hasWord(v.Name, Zaka.Bosses)
-                        table.insert(w.mobs, {
-                            obj = v, pos = pos, name = v.Name, boss = isBoss, bossName = bname,
-                        })
-                        if isBoss then
-                            table.insert(w.bosses, { obj = v, pos = pos, name = v.Name })
-                        end
-                    end
-
-                    -- NPC (có ClickDetector / ProximityPrompt)
-                    if v:IsA("Model") or v:IsA("BasePart") then
-                        local cd = v:FindFirstChildOfClass("ClickDetector")
-                        if cd then
-                            table.insert(w.npcs, { obj = v, pos = pos, name = v.Name })
-                        end
+                    if string.find(ln, "chest", 1, true) then
+                        table.insert(w.chests, { obj = v, pos = pos, name = v.Name })
                     end
                 end
+            end
+        end
+
+        local cm = workspace:FindFirstChild("ChestModels")
+        if cm then
+            for _, c in ipairs(cm:GetChildren()) do
+                local pos = Zaka:ObjPos(c)
+                if pos then table.insert(w.chests, { obj = c, pos = pos, name = c.Name }) end
+            end
+        end
+
+        local npcs = workspace:FindFirstChild("NPCs")
+        if npcs then
+            for _, n in ipairs(npcs:GetChildren()) do
+                local pos = Zaka:ObjPos(n)
+                if pos then table.insert(w.npcs, { obj = n, pos = pos, name = n.Name }) end
+            end
+        end
+
+        for _, m in ipairs(Zaka:LiveMobs()) do
+            local isBoss, bname = hasWord(m.name, Zaka.Bosses)
+            table.insert(w.mobs, {
+                obj = m.model, pos = m.part.Position, name = m.name, boss = isBoss, bossName = bname,
+            })
+            if isBoss then
+                table.insert(w.bosses, { obj = m.model, pos = m.part.Position, name = m.name })
             end
         end
     end)
@@ -1224,17 +1281,7 @@ end
 
 function Zaka:ScanMobs()
     local list = {}
-    pcall(function()
-        for _, v in ipairs(workspace:GetDescendants()) do
-            if v:IsA("Model") and not Players:GetPlayerFromCharacter(v) then
-                local hum = v:FindFirstChildOfClass("Humanoid")
-                local hrp = v:FindFirstChild("HumanoidRootPart")
-                if hum and hrp and hum.Health > 0 and string.lower(v.Name) ~= "chest" then
-                    table.insert(list, v)
-                end
-            end
-        end
-    end)
+    for _, m in ipairs(self:LiveMobs()) do table.insert(list, m.model) end
     self.MobCache = { t = os.clock(), list = list }
     return list
 end
@@ -1751,11 +1798,14 @@ function Zaka:Toggle(tab, key, title, desc, callback)
     end
 
     paint(self.Cfg[key] == true, true)
+    self.Painters = self.Painters or {}
+    self.Painters[key] = self.Painters[key] or {}
+    table.insert(self.Painters[key], paint)
 
     hit.MouseButton1Click:Connect(function()
         local v = not (self.Cfg[key] == true)
         self.Cfg[key] = v
-        paint(v)
+        self:RepaintKey(key) -- cùng một key có thể có 2 công tắc (vd AutoFruit) → vẽ lại tất cả
         if callback then
             task.spawn(function()
                 local ok, err = pcall(callback, v)
@@ -2072,10 +2122,12 @@ function Zaka:Chips(tab, key, title, options, callback)
         VerticalAlignment = Enum.VerticalAlignment.Center,
     }, holder)
 
+    -- giá trị lưu ở bảng riêng: Instance không cho gán thuộc tính tự đặt (b.Value gây crash cả script)
     local btns = {}
     local function paint()
-        for _, b in ipairs(btns) do
-            local active = (self.Cfg[key] == b.Value)
+        for _, it in ipairs(btns) do
+            local b = it.btn
+            local active = (self.Cfg[key] == it.value)
             b.BackgroundColor3 = active and Theme.accent or Theme.card2
             b.TextColor3 = active and Color3.fromRGB(8, 16, 22) or Theme.muted
             b.Font = active and FONTB or FONTM
@@ -2098,7 +2150,6 @@ function Zaka:Chips(tab, key, title, options, callback)
             Parent = holder,
         })
         corner(b, 6)
-        b.Value = value
         b.MouseButton1Click:Connect(function()
             self.Cfg[key] = value
             paint()
@@ -2109,10 +2160,12 @@ function Zaka:Chips(tab, key, title, options, callback)
                 end)
             end
         end)
-        table.insert(btns, b)
+        table.insert(btns, { btn = b, value = value })
     end
 
     paint()
+    self.ChipPainters = self.ChipPainters or {}
+    table.insert(self.ChipPainters, paint)
     self:Reg(tab, f, title)
     return f
 end
@@ -2222,6 +2275,21 @@ function Zaka:BuildGui()
         table.insert(self.Connections,
             workspace.CurrentCamera:GetPropertyChangedSignal("ViewportSize"):Connect(fit))
     end
+
+    -- giữ cả cửa sổ trong màn hình: nếu header (có nút thu nhỏ) tụt lên trên thì kéo xuống,
+    -- tự dò lại vài lần để đúng dù UIScale/inset của máy thế nào
+    local function clampWindow()
+        for _ = 1, 6 do
+            task.wait()
+            if not (win and win.Parent) then return end
+            local ap = win.AbsolutePosition
+            local dx = ap.X < 4 and (4 - ap.X) or 0
+            local dy = ap.Y < 4 and (4 - ap.Y) or 0
+            if dx == 0 and dy == 0 then return end
+            win.Position = win.Position + UDim2.fromOffset(dx, dy)
+        end
+    end
+    task.spawn(clampWindow)
 
     -- HEADER
     local header = mk("Frame", {
@@ -2606,6 +2674,7 @@ function Zaka:BuildGui()
             or input.UserInputType == Enum.UserInputType.Touch then
             if dragStart then
                 dragStart = nil
+                task.spawn(clampWindow)
                 local cam = workspace.CurrentCamera
                 if cam then
                     local vp = cam.ViewportSize
@@ -2790,15 +2859,36 @@ function Zaka:Mark(key, name, running)
     end
 end
 
+function Zaka:RepaintKey(key, instant)
+    local list = self.Painters and self.Painters[key]
+    if not list then return end
+    for _, fn in ipairs(list) do pcall(fn, self.Cfg[key] == true, instant) end
+end
+
+function Zaka:RepaintAll()
+    for key in pairs(self.Painters or {}) do self:RepaintKey(key, true) end
+    for _, fn in ipairs(self.ChipPainters or {}) do pcall(fn) end
+end
+
+-- chỉ các công tắc "chạy module": KHÔNG đụng UseM1 / UseSkills / DragMob / AntiAFK...
+-- (bản cũ tắt hết mọi boolean → sau khi bấm "Dừng tất cả" thì M1 + skill bị tắt, farm lại không đánh)
+Zaka.ModuleKeys = {
+    "FarmLevel", "WeaponFarm", "AutoMastery", "AutoMasteryType", "AutoStats",
+    "AutoCollect", "AutoFruit", "AutoChest", "AutoBoss", "KillAura", "KenDodge",
+    "AutoHaki", "Aimbot", "RaidLoop", "SeaFarm", "FruitSniper", "AutoShop",
+    "AutoBuyFruit", "BuyRandomFruit", "BuyHaki", "AutoRace", "Fly", "SpeedHack",
+    "HighJump", "InfJump", "Noclip", "ESPFruit", "ESPChest", "ESPBoss", "ESPPlayer",
+}
+
 function Zaka:StopAll()
-    for k, v in pairs(DEFAULTS) do
-        if type(v) == "boolean" then
-            self.Cfg[k] = false
-        end
+    for _, k in ipairs(self.ModuleKeys) do
+        self.Cfg[k] = false
     end
     self.Modules = {}
     self:ClearESP()
     pcall(function() self:StopSpeed() end)
+    pcall(function() self:SetNoclip(false) end)
+    pcall(function() self:RepaintAll() end)
     pcall(function() self:SaveConfig() end)
     self:Notify("Đã dừng toàn bộ module", "warn")
 end
@@ -2806,21 +2896,88 @@ end
 ---------------------------------------------------------------------------
 -- 16. FARM LEVEL + QUEST
 ---------------------------------------------------------------------------
+-- Đọc danh sách quest THẬT từ game (ReplicatedStorage.Quests) nên không lệ thuộc bảng cứng.
+-- Mỗi mục: { LevelReq, "QuestId #idx", { tên mob }, id = "BanditQuest1", idx = 1 }
+-- Remote StartQuest cần đúng (QuestId, idx) — bản cũ gửi (tên mob, level) nên quest không bao giờ nhận.
+function Zaka:GameQuests()
+    if self._GameQuests then return self._GameQuests end
+    local list = {}
+    pcall(function()
+        local mod = RS:FindFirstChild("Quests")
+        if not (mod and mod:IsA("ModuleScript")) then return end
+        local data = require(mod)
+        for id, tiers in pairs(data) do
+            if type(id) == "string" and type(tiers) == "table" then
+                for idx, t in pairs(tiers) do
+                    if type(idx) == "number" and type(t) == "table" and type(t.LevelReq) == "number" then
+                        local mobs, total = {}, 0
+                        if type(t.Task) == "table" then
+                            for mob, cnt in pairs(t.Task) do
+                                if type(mob) == "string" then
+                                    table.insert(mobs, mob)
+                                    total = total + (tonumber(cnt) or 0)
+                                end
+                            end
+                        end
+                        if #mobs == 0 and type(t.Name) == "string" then table.insert(mobs, t.Name) end
+                        -- bỏ quest 1 con (boss) vì không farm được theo kiểu lặp
+                        if #mobs > 0 and total ~= 1 then
+                            table.insert(list, { t.LevelReq, id .. " #" .. idx, mobs, id = id, idx = idx })
+                        end
+                    end
+                end
+            end
+        end
+    end)
+    table.sort(list, function(a, b)
+        if a[1] ~= b[1] then return a[1] < b[1] end
+        return a[2] < b[2]
+    end)
+    if #list > 0 then self._GameQuests = list end
+    return list
+end
+
 function Zaka:PickQuest()
+    local pool = self:GameQuests()
+    if #pool == 0 then pool = self.Quests end -- không đọc được module: dùng bảng dự phòng
+
     local manual = self.Cfg.QuestName
     if manual and manual ~= "" then
-        for _, q in ipairs(self.Quests) do
-            if string.find(string.lower(q[2]), string.lower(manual), 1, true) then
-                return q
+        local m = string.lower(manual)
+        for _, q in ipairs(pool) do
+            if string.find(string.lower(q[2]), m, 1, true) then return q end
+            for _, mob in ipairs(q[3]) do
+                if string.find(string.lower(mob), m, 1, true) then return q end
             end
         end
     end
     local lvl = self:Level()
-    local best = self.Quests[1]
-    for _, q in ipairs(self.Quests) do
-        if q[1] <= lvl + 3 then best = q end
+    local best = pool[1]
+    for _, q in ipairs(pool) do
+        if q[1] <= lvl then best = q end
     end
     return best
+end
+
+-- Không thấy quái (chưa stream tới đảo): bay tới điểm spawn đúng tên mob
+function Zaka:GoToMobArea(names)
+    local hrp = self:HRP()
+    if not hrp then return false end
+    local origin = workspace:FindFirstChild("_WorldOrigin")
+    local spawns = origin and origin:FindFirstChild("EnemySpawns")
+    if not spawns then return false end
+    local best, bestD
+    for _, p in ipairs(spawns:GetChildren()) do
+        if p:IsA("BasePart") and nameHas(p.Name, names) then
+            local d = (p.Position - hrp.Position).Magnitude
+            if not bestD or d < bestD then best, bestD = p, d end
+        end
+    end
+    if best then
+        self:TP(best.Position)
+        return true
+    end
+    return false
 end
 
 function Zaka:StartQuest(q, force)
@@ -2833,14 +2990,14 @@ function Zaka:StartQuest(q, force)
     if self.CurrentQuestKey ~= key then
         self:Invoke("quest_abandon", "AbandonQuest")
         self:Sleep(0.4, 0.3)
-        self:Invoke("quest_start", "StartQuest", q[2], q[1])
+        self:Invoke("quest_start", "StartQuest", q.id or q[2], q.idx or q[1])
         self.CurrentQuestKey = key
         self.KillsThisQuest = 0
         self:LogLine("Nhận quest: " .. q[2] .. " (Lv " .. tostring(q[1]) .. ")")
     else
         if now - (self.LastQuestPing or 0) > 20 then
             self.LastQuestPing = now
-            self:Invoke("quest_keep", "StartQuest", q[2], q[1])
+            self:Invoke("quest_keep", "StartQuest", q.id or q[2], q.idx or q[1])
         end
     end
 end
@@ -2906,6 +3063,13 @@ function Zaka:FarmStep()
     local targets = self:TargetsFor(q[3], radius)
 
     if #targets == 0 then
+        if os.clock() - (self.LastAreaTP or 0) > 6 then
+            self.LastAreaTP = os.clock()
+            if self:GoToMobArea(q[3]) then
+                task.wait(0.8)
+                return
+            end
+        end
         local now = os.clock()
         self.LastMobSeen = self.LastMobSeen or now
         if now - self.LastMobSeen > 20 then
@@ -2944,7 +3108,7 @@ function Zaka:FarmStep()
         task.wait(0.25)
     end
 
-    if self.KillsThisQuest >= 10
+    if (self.KillsThisQuest or 0) >= 10
         or (os.clock() - (self.LastTurnIn or 0) > 180) then
         self:TryTurnIn(q)
         self.KillsThisQuest = 0
@@ -3392,15 +3556,28 @@ end
 ---------------------------------------------------------------------------
 -- 21. NHẶT ĐỒ / TRÁI
 ---------------------------------------------------------------------------
+-- Remote của game: CommF_:InvokeServer("StoreFruit", "Dragon-Dragon", <tool trái trong túi>)
+-- Bản cũ chỉ gửi tên chung chung → server từ chối, trái không được cất.
 function Zaka:StoreFruit(fruitName)
     if not self.Cfg.AutoStoreFruit then return end
-    local name = tostring(fruitName or "")
-    if name == "" then return end
-    local res = self:Invoke("storefruit", "StoreFruit", name)
-    if res == nil then
-        self:Invoke("storefruit2", "StoreFruit", name, 1)
+    local want = string.lower(tostring(fruitName or ""))
+    local stored = 0
+    task.wait(0.4) -- chờ trái vào túi sau khi nhặt
+    for _, tool in ipairs(self:AllTools()) do
+        local n = tool.Name
+        if looksLikeFruit(n) and (want == "" or string.find(string.lower(n), want, 1, true)
+                or string.find(want, string.lower((string.gsub(n, " Fruit$", ""))), 1, true)) then
+            local internal = tool:GetAttribute("OriginalName")
+            if type(internal) ~= "string" or internal == "" then
+                local base = string.gsub(n, "%s*[Ff]ruit$", "")
+                internal = string.match(base, "^(.+)%-%1$") and base or (base .. "-" .. base)
+            end
+            local res = self:Invoke("storefruit_" .. internal, "StoreFruit", internal, tool)
+            self:LogLine("Lưu trái " .. internal .. " → " .. tostring(res))
+            stored = stored + 1
+        end
     end
-    self:LogLine("Lưu trái: " .. name)
+    if stored == 0 then self:LogLine("Không thấy trái trong túi để lưu: " .. tostring(fruitName)) end
 end
 
 function Zaka:PickFruitObject(f)
@@ -3666,8 +3843,20 @@ function Zaka:StartFly()
             local cam = workspace.CurrentCamera
             if hrp and hum and cam then
                 hum.PlatformStand = true
-                local dir = cam.CFrame.LookVector
-                hrp.AssemblyLinearVelocity = dir * (self.Cfg.FlySpeed or 70) + Vector3.new(0, 4, 0)
+                local md = hum.MoveDirection
+                local speed = self.Cfg.FlySpeed or 70
+                if md.Magnitude > 0.05 then
+                    -- hướng stick/WASD tính theo camera: đẩy lên = bay theo hướng nhìn (kể cả lên/xuống)
+                    local look = cam.CFrame.LookVector
+                    local flat = Vector3.new(look.X, 0, look.Z)
+                    local fwd = flat.Magnitude > 0.01 and md:Dot(flat.Unit) or 0
+                    local rightV = cam.CFrame.RightVector
+                    local side = md:Dot(Vector3.new(rightV.X, 0, rightV.Z))
+                    local dir = look * fwd + rightV * side
+                    hrp.AssemblyLinearVelocity = dir * speed
+                else
+                    hrp.AssemblyLinearVelocity = Vector3.zero -- lơ lửng, không trôi
+                end
             end
             task.wait(0.06)
         end
@@ -3873,6 +4062,12 @@ end
 function Zaka:BuyRandomFruit(force)
     if not force and os.clock() - (self.LastRandomAt or 0) < 12 then return end
     self.LastRandomAt = os.clock()
+    -- remote random (gacha) của game: CommF_:InvokeServer("Cousin", "Buy")
+    local cres = self:Invoke("cousin_buy", "Cousin", "Buy")
+    if cres ~= nil and cres ~= false then
+        self:Notify("Random trái: " .. tostring(cres), "ok")
+        return
+    end
     local res, used = self:TryRemotes(
         { "BuyRandomFruit", "RandomFruit", "FruitRandom", "BuyFruitGacha" },
         "Random trái"
@@ -3960,16 +4155,62 @@ function Zaka:FindShopOffer(fruitName)
     return nil
 end
 
+-- Mua bằng remote của shop (đáng tin hơn bấm GUI):
+--   GetFruits → danh sách { Name = "Dough-Dough", Price = ..., OnSale = true/false }
+--   PurchaseRawFruit, <Name> → mua
+-- Trả về nil nếu remote không dùng được (để rơi xuống cách bấm GUI), còn lại: ok(boolean), lý do.
+function Zaka:BuyFruitRemote(name, maxPrice)
+    local list = self:Invoke("getfruits", "GetFruits")
+    if type(list) ~= "table" then
+        self.RemoteShopOK = false
+        return nil
+    end
+    self.RemoteShopOK = true
+    local want = string.lower(name)
+    local found
+    for _, f in pairs(list) do
+        if type(f) == "table" and type(f.Name) == "string"
+            and string.find(string.lower(f.Name), want, 1, true) then
+            found = f
+            break
+        end
+    end
+    if not found then return false, "shop không có trái này" end
+    if found.OnSale == false then return false, "đang hết hàng (chờ shop làm mới)" end
+    local price = tonumber(found.Price) or 0
+    if maxPrice and maxPrice > 0 and price > maxPrice then
+        return false, string.format("giá %s vượt mức %s", fmtNum(price), fmtNum(maxPrice))
+    end
+    if price > 0 and self:Beli() < price + (self.Cfg.BeliReserve or 0) then
+        return false, string.format("không đủ beli (cần %s)", fmtNum(price))
+    end
+    local res = self:Invoke("buyfruit_" .. found.Name, "PurchaseRawFruit", found.Name)
+    if res == nil or res == false then return false, "server từ chối: " .. tostring(res) end
+    return true, found.Name
+end
+
+-- trả về: ok(boolean), trạng thái ("owned" | "bought" | lý do thất bại)
 function Zaka:BuyFruitByName(name, maxPrice, silent)
     name = (name or ""):gsub("^%s*(.-)%s*$", "%1")
-    if name == "" then return false end
+    if name == "" then return false, "trống" end
 
     -- đã có trong túi thì thôi
     for _, f in ipairs(self:InventoryFruits()) do
         if string.find(string.lower(f), string.lower(name), 1, true) then
             if not silent then self:Notify("Đã có " .. name .. " trong túi", "info") end
-            return true
+            return true, "owned"
         end
+    end
+
+    local rok, rwhy = self:BuyFruitRemote(name, maxPrice)
+    if rok ~= nil then
+        if rok then
+            if not silent then self:Notify("Đã mua " .. tostring(rwhy), "ok") end
+            if self.Cfg.Webhook ~= "" then self:SendWebhook("Đã mua trái **" .. name .. "**") end
+            return true, "bought"
+        end
+        if not silent then self:Notify("Chưa mua " .. name .. ": " .. tostring(rwhy), "warn") end
+        return false, rwhy
     end
 
     local offer = self:FindShopOffer(name)
@@ -4031,16 +4272,19 @@ function Zaka:StartBuyFruit()
             local ok, err = pcall(function()
                 local name = self.Cfg.BuyFruitName or ""
                 if name == "" then return end
-                if os.clock() - lastOpen > 90 then
+                if self.RemoteShopOK ~= true and os.clock() - lastOpen > 90 then
                     lastOpen = os.clock()
-                    self:OpenShop()
+                    self:OpenShop() -- chỉ cần khi phải bấm GUI
                     task.wait(1.2)
                 end
-                local bought = self:BuyFruitByName(name, self.Cfg.BuyFruitMaxPrice, true)
-                task.wait(bought and 6 or 3)
-                if bought then
-                    self:Notify("Mua thành công " .. name, "ok")
+                local okBuy, status = self:BuyFruitByName(name, self.Cfg.BuyFruitMaxPrice, true)
+                if okBuy then
+                    self:Notify((status == "owned" and "Đã có " or "Mua thành công ") .. name .. " — dừng auto mua", "ok")
+                    self.Cfg.AutoBuyFruit = false
+                    self:RepaintKey("AutoBuyFruit")
+                    return
                 end
+                task.wait(8) -- hết hàng/thiếu tiền: kiểm tra lại sau vài giây
             end)
             if not ok then
                 self:LogLine("BuyFruit lỗi: " .. tostring(err))
@@ -4485,7 +4729,7 @@ function Zaka:RunCheckpoints(stage)
 
     self:Notify("Chạy " .. #ordered .. " checkpoint", "info")
     for i, cp in ipairs(ordered) do
-        if not self.Cfg.AutoRace then break end
+        if not self:RaceOn() then break end
         if self:Alive() then
             self:TP(cp.pos)
             task.wait(0.25)
@@ -4500,7 +4744,7 @@ end
 
 function Zaka:FightTrial(stage, seconds)
     local t0 = os.clock()
-    while self.Cfg.AutoRace and os.clock() - t0 < (seconds or 40) do
+    while self:RaceOn() and os.clock() - t0 < (seconds or 40) do
         local names = stage.boss or { "Trial" }
         local mobs = self:FindMobs(names, 3000)
         if #mobs == 0 then
@@ -4578,6 +4822,10 @@ function Zaka:RunRaceStage(idx, standalone)
     return false
 end
 
+function Zaka:RaceOn()
+    return self.Cfg.AutoRace or self.RaceSingle == true
+end
+
 function Zaka:RunRaceAll()
     if self.RaceRunning then return end
     self.RaceRunning = true
@@ -4589,7 +4837,7 @@ function Zaka:RunRaceAll()
         end
         self:Notify("Bắt đầu từ V" .. tostring(start), "info")
         for i = math.max(1, start), #self.RaceStages do
-            if not self.Cfg.AutoRace then break end
+            if not self:RaceOn() then break end
             local stage = self.RaceStages[i]
             if stage.v > start then
                 local ok = self:RunRaceStage(i)
@@ -4601,6 +4849,9 @@ function Zaka:RunRaceAll()
             end
         end
         self.RaceRunning = false
+        -- tắt công tắc, nếu không EnsureModules (2s/lần) sẽ tự chạy lại chuỗi mãi
+        self.Cfg.AutoRace = false
+        self:RepaintKey("AutoRace")
         self:Mark("race", nil, false)
         self:Notify("Chuỗi nâng tộc kết thúc", "info")
     end)
@@ -5146,12 +5397,15 @@ function Zaka:BuildPanels()
     self:Group(T.home, "Chạy nhanh")
     self:Button(T.home, "Bật farm level + quest", "Tự nhận quest theo level và đánh mob", function()
         self.Cfg.FarmLevel = true
+        self:RepaintKey("FarmLevel")
         self:StartFarm()
         self:GoTab("Farm")
     end, "primary")
     self:Button(T.home, "Bật nhặt trái + vật phẩm", "Nhặt mọi thứ rơi gần bạn", function()
         self.Cfg.AutoCollect = true
         self.Cfg.AutoFruit = true
+        self:RepaintKey("AutoCollect")
+        self:RepaintKey("AutoFruit")
         self:StartCollect()
         self:StartFruitPick()
     end)
@@ -5564,13 +5818,17 @@ function Zaka:BuildPanels2()
     self:Group(T.race, "Các bước", "Mỗi bước: TP tới NPC → bấm prompt → chạy checkpoint → đánh boss")
     for i, stage in ipairs(self.RaceStages) do
         self:Button(T.race, stage.title, stage.where, function()
-            self.Cfg.AutoRace = true
+            if self.RaceSingle or self.RaceRunning then
+                self:Notify("Đang chạy một bước nâng tộc rồi", "warn")
+                return
+            end
+            self.RaceSingle = true -- cờ riêng: không kích hoạt chuỗi V1→V4 của EnsureModules
             task.spawn(function()
                 local ok = self:RunRaceStage(i, true)
                 if not ok then
                     self:Notify("Bước này cần làm tay phần còn lại", "warn")
                 end
-                self.Cfg.AutoRace = false
+                self.RaceSingle = false
             end)
         end, i == 1 and "primary" or "ghost")
         self:Hint(T.race, stage.note)
@@ -5578,6 +5836,7 @@ function Zaka:BuildPanels2()
 
     self:Button(T.race, "CHẠY TOÀN BỘ V1 → V4", "Tự đi lần lượt các bước còn thiếu", function()
         self.Cfg.AutoRace = true
+        self:RepaintKey("AutoRace")
         self:RunRaceAll()
     end, "ok")
 
@@ -5734,7 +5993,7 @@ function Zaka:BuildPanels2()
         task.wait(0.5)
         self:Unload()
     end, "danger")
-    self:Hint(T.set, "Cấu hình lưu ở file ZakaHub_BloxFruits_v2.json trong thư mục executor. Xoá file đó = reset sạch.")
+    self:Hint(T.set, "Cấu hình lưu ở file ZakaHub_BloxFruits_v3.json trong thư mục executor. Xoá file đó = reset sạch.")
 
     self.Panels = T
     return T
