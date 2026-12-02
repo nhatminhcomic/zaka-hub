@@ -1,4 +1,3 @@
-
 if _G.ZakaHub_Loaded and type(_G.ZakaHub) == "table" and _G.ZakaHub.Unload then
     pcall(function() _G.ZakaHub:Unload() end)
     local t0 = os.clock()
